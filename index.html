@@ -51,6 +51,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:3
 .reel video{width:100%;height:100%;object-fit:cover}
 .reel button{position:absolute;inset-block-end:14px;inset-inline-end:14px;font:700 14px Heebo,sans-serif;color:var(--ink);background:rgba(12,9,18,.78);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
 .name{font-size:clamp(46px,7vw,92px)}
+.seek{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.07);color:var(--y);font-weight:700;font-size:14.5px}
+.seek i{width:8px;height:8px;border-radius:50%;background:#6fe3a5;box-shadow:0 0 10px #6fe3a5;flex:none;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.subwrap{margin:64px 0 26px;display:grid;gap:10px}
+.subh{font-size:clamp(24px,2.6vw,32px)}
 .role{font-size:clamp(19px,2vw,23px);font-weight:700;margin-top:14px}
 .hero .lead{margin-top:18px}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
@@ -107,6 +112,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;alig
 footer h2{font-size:clamp(34px,5vw,60px)}
 .small{color:var(--mute);font-size:14px}
 [dir=rtl] .arrow{display:inline-block;transform:scaleX(-1)}
+@media(min-width:1001px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.vid{grid-template-columns:minmax(0,1fr)}.vid video{height:auto}}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{order:-1}.reel{max-width:460px;width:100%;margin:0 auto}.labs,.ec{grid-template-columns:minmax(0,1fr)}.links{display:none}}
 @media(max-width:820px){.hwcards{grid-template-columns:minmax(0,1fr)}.tl article{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}}
@@ -135,7 +141,7 @@ footer h2{font-size:clamp(34px,5vw,60px)}
 .pframe iframe[hidden]{display:none}
 .pframe iframe{display:block;width:100%;border:0;border-radius:16px;height:640px;background:#0c0912}
 .more a{margin-inline-start:14px}
-@media(max-width:600px){.ptab{flex:1 1 100%;font-size:14.5px}.pframe{padding:3px;border-radius:18px}}
+@media(max-width:600px){.ptabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptab{flex:0 0 auto;font-size:14px;padding:10px 14px;scroll-snap-align:start}.pframe{padding:3px;border-radius:18px}}
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--panel)}
 .feat video{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;border-radius:16px;background:#000}
 .feat .tag{font-size:14px;color:var(--y);font-weight:700}
@@ -153,10 +159,9 @@ footer h2{font-size:clamp(34px,5vw,60px)}
   <a class="brand g" href="#top">Guy Berger</a>
   <div class="links">
     <a href="#play" data-t="navPlay">Playground</a>
-    <a href="#study" data-t="navStudy">Study system</a>
     <a href="#hardware" data-t="navHw">Hardware</a>
     <a href="#about" data-t="navAbout">Experience</a>
-    <a href="#content" data-t="navContent">Content</a>
+    <a href="#study" data-t="navStudy">How I learn</a>
     <a href="#contact" data-t="navContact">Contact</a>
   </div>
   <div class="lang" role="group" aria-label="Language">
@@ -172,12 +177,13 @@ footer h2{font-size:clamp(34px,5vw,60px)}
   </div>
   <div class="txt">
     <h1 class="name"><span class="g">Guy Berger</span></h1>
+    <p class="seek"><i></i><span data-t="seek">Looking for a student role in hardware, FPGA or verification</span></p>
     <p class="role" data-t="role">Electrical Engineering &amp; Applied Physics, The Hebrew University of Jerusalem</p>
     <p class="lead" data-t="lead">I turn hard engineering material into things you can see and play with: animated circuits, interactive labs and step-by-step solutions. I'm also a research assistant in quantum computing (NV centers), and I'm drawn to FPGA design and hardware verification.</p>
     <div class="figs">
       <div><b class="g">2×</b><span data-t="f1">Dean's List</span></div>
       <div><b class="g">300+</b><span data-t="f2">days of reserve duty during the degree</span></div>
-      <div><b class="g">4</b><span data-t="f3">live study tools on this page</span></div>
+      <div><b class="g">3</b><span data-t="f3">live demos you can play with</span></div>
     </div>
     <div class="cta">
       <a class="btn main" href="#play" data-t="cta1">See the work</a>
@@ -203,15 +209,6 @@ footer h2{font-size:clamp(34px,5vw,60px)}
     <iframe data-k="cmos" data-src="demos/circuit-lite.html" title="CMOS inverter, live" loading="lazy" hidden></iframe>
   </div>
   <p class="more"><span data-t="moreL">Want the full depth? Complete study guides and labs (Hebrew):</span><a href="demos/solid-state-guide.html" target="_blank" rel="noopener" data-t="moreA1">Solid-state guide ↗</a><a href="demos/sampling-lab.html" target="_blank" rel="noopener" data-t="moreA2">Sampling lab ↗</a><a href="demos/multirate-lab.html" target="_blank" rel="noopener" data-t="moreA">Multirate lab ↗</a></p>
-</div></section>
-
-<section class="band alt" id="study"><div class="wrap">
-  <div class="head">
-    <h2 data-t="sTitle">A study system built with Claude</h2>
-    <p class="lead" data-t="sLead">Most students use AI to get answers. I use it to build the material I wish every course had, then I learn from it. Each piece below is real.</p>
-  </div>
-  <div class="cards" id="cards"></div>
-  <p class="note" data-t="heNote">The study material itself is in Hebrew, written for my courses at HUJI.</p>
 </div></section>
 
 <section class="band alt" id="hardware"><div class="wrap">
@@ -261,9 +258,15 @@ footer h2{font-size:clamp(34px,5vw,60px)}
   </div>
 </div></section>
 
-<section class="band" id="content" style="border-top:1px solid var(--line)"><div class="wrap">
+<section class="band alt" id="study" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="head">
-    <h2 data-t="cTitle">Teaching it on LinkedIn</h2>
+    <h2 data-t="sTitle">How I learn, and share it</h2>
+    <p class="lead" data-t="sLead">Most students use AI to get answers. I use Claude to build the material I wish every course had, learn from it, and share the method on LinkedIn.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note" data-t="heNote">The study material itself is in Hebrew, written for my courses at HUJI.</p>
+  <div class="subwrap" id="content">
+    <h3 class="subh" data-t="cTitle">Teaching it on LinkedIn</h3>
     <p class="lead" data-t="cLead">I share the method so other students can use it. Every video is cut from my own animations and screen recordings.</p>
   </div>
   <div class="vids">
@@ -327,12 +330,12 @@ const CARDS=[
   en:{t:"Interactive labs",d:"Move a slider and every plot updates live.",cap:"Move a slider, and every plot is recomputed live.",l:[["Try one in the Playground","#play"]]},
   he:{t:"מעבדות אינטראקטיביות",d:"מזיזים מחוון וכל גרף מתעדכן בזמן אמת.",cap:"מזיזים מחוון, וכל גרף מחושב מחדש בזמן אמת.",l:[["לנסות במגרש המשחקים","#play"]]}}
 ];
-const T={he:{navStudy:"שיטת הלמידה",navLabs:"מעבדות",navHw:"חומרה",navAbout:"ניסיון",navContent:"תוכן",navContact:"יצירת קשר",sound:"הפעל קול",soundOff:"השתק",
+const T={he:{navStudy:"איך אני לומד",navLabs:"מעבדות",navHw:"חומרה",navAbout:"ניסיון",navContent:"תוכן",navContact:"יצירת קשר",sound:"הפעל קול",soundOff:"השתק",
  role:"הנדסת חשמל ופיזיקה יישומית, האוניברסיטה העברית בירושלים",
  lead:"אני הופך חומר הנדסי קשה לדברים שאפשר לראות ולשחק איתם: מעגלים מונפשים, מעבדות אינטראקטיביות ופתרונות צעד אחר צעד. אני גם עוזר מחקר במחשוב קוונטי (מרכזי NV), ומתעניין בתכנון FPGA ובווריפיקציה של חומרה.",
- f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"כלי למידה חיים בעמוד הזה",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
- sTitle:"שיטת למידה שבניתי עם Claude",sLead:"רוב הסטודנטים משתמשים ב-AI כדי לקבל תשובות. אני משתמש בו כדי לבנות את החומר שהייתי רוצה שיהיה בכל קורס, ואז לומד ממנו. כל אחד מהדברים כאן אמיתי ונפתח בלייב.",
- fTag:"עיבוד אותות · להתחיל כאן",fT:"דגימה וקיפול, בזמן אמת",fD:"כל מהנדס לומד שצריך לדגום מהר יותר מפעמיים התדר. כאן רואים מה קורה כשלא.",f1:"<b>לוחצים על Watch it alias.</b> קוסינוס של 300 הרץ נדגם בקצב שהולך ויורד.",f2:"<b>מעל 600 הרץ</b> הדגימות משחזרות את האות האמיתי.",f3:"<b>מתחת ל-600 הרץ</b> הן משחזרות אות איטי ומזויף: זה קיפול (aliasing).",fBtn:"לנסות את המעבדה ↗",v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"שלושה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
+ f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"דמואים חיים שאפשר לשחק איתם",seek:"מחפש משרת סטודנט בחומרה, FPGA או וריפיקציה",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
+ sTitle:"איך אני לומד, ומשתף את זה",sLead:"רוב הסטודנטים משתמשים ב-AI כדי לקבל תשובות. אני משתמש ב-Claude כדי לבנות את החומר שהייתי רוצה שיהיה בכל קורס, לומד ממנו, ומשתף את השיטה בלינקדאין.",
+ v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"שלושה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
  lTitle:"מעבדות אינטראקטיביות",lLead:"נוסחה מתיישבת כשאפשר להזיז אותה. כל מעבדה היא עמוד אחד עצמאי: משנים פרמטר וכל הגרפים מחושבים מחדש מהאות עצמו. את זאת אפשר לנסות גם בלי רקע.",
  hwStatus:"בפיתוח",hwLead:"כלי לווריפיקציה של FPGA: בוחרים את סוג בלוק החומרה שבונים, והוא מציף את מקרי הקצה שה-testbench צריך לכסות.",
  hw1:"<b>הליבה:</b> מסד נתונים שממפה סוגי בלוקים (FIFO, ארביטרים, מכונות מצבים, ממשקים) למקרי הקצה ששוברים אותם.",
