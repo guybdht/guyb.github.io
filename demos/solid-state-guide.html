@@ -324,7 +324,7 @@ td.mc .eq{margin:2px 0;padding:4px 6px}
 .hovernote{margin:20px 0}
 mark{background:#fff0a8}
 @media print{nav.tabs,.pnav,.ctl{display:none !important}.panel{display:block !important;break-before:page}.panel[hidden]{display:block !important}.labfig{max-height:240px}}
-</style></head><body>
+</style><style>.solved{scroll-margin-top:130px}@media(max-width:700px){.solved{scroll-margin-top:190px}}</style></head><body>
 <header class="hero"><div class="hwrap"><div class="htext"><h1>מצב מוצק <span class="ltr" dir="ltr">83320</span></h1>
 <p class="sub">מדריך פתרון למבחן: כל 12 שאלות המבחן מארבעת המועדים האחרונים, פתורות שלב אחר שלב, שמונה מתכוני פתרון, ומעבדה אינטראקטיבית בכל נושא.</p>
 <div class="ctl noprint"><button class="b solid" onclick="toggleAll('sol')">פתח / סגור את כל הפתרונות</button> <button class="b" onclick="toggleAll('deep')">הצג / הסתר תשובות לשאלות ההבנה</button></div></div>
@@ -2520,4 +2520,8 @@ window.__labsInit=()=>{l1();l2();l3();l4();l5();l6();l7();};
   if(window.__labsInit) window.__labsInit();
 })();
 
-</script></body></html>
+</script><script>/* portfolio deep link: keep the question title below the sticky tab bar */
+(function(){if(!/^#s-/.test(location.hash))return;const fix=()=>{const el=document.getElementById(location.hash.slice(1));if(!el||!el.offsetParent)return;
+let bar=0;document.querySelectorAll('nav,header,[class*=tabs],[class*=bar]').forEach(n=>{const cs=getComputedStyle(n);if((cs.position==='sticky'||cs.position==='fixed')&&n.getBoundingClientRect().top<5)bar=Math.max(bar,n.getBoundingClientRect().bottom)});
+scrollTo({top:el.getBoundingClientRect().top+scrollY-bar-12});};
+addEventListener('load',()=>{setTimeout(fix,150);setTimeout(fix,900)});})();</script></body></html>
