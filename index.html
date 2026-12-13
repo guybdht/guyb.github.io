@@ -405,6 +405,8 @@ document.querySelectorAll('.ptab').forEach(b=>b.addEventListener('click',()=>{
  PF.forEach(f=>{f.hidden=f.dataset.k!==b.dataset.k;if(!f.hidden)loadPF(f)});}));
 addEventListener('message',e=>{const d=e.data||{};if(!/height$/.test(d.type||'')||!d.height)return;
  PF.forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.ceil(d.height)+'px'})});
+document.addEventListener('play',e=>{const v=e.target;if(!(v instanceof HTMLVideoElement)||v.muted)return;
+ document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused&&!o.muted)o.pause()})},true);
 const REEL_START=7.5;
 const toStart=()=>{if(reel.muted&&reel.currentTime<REEL_START)reel.currentTime=REEL_START};
 reel.addEventListener('loadedmetadata',toStart);if(reel.readyState>=1)toStart();
