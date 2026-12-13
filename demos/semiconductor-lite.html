@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Semiconductor Devices · Interactive exam solution</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{
+  --bg:#0c0912;--panel:#16111f;--line:#2a2236;--text:#f4f0f7;--muted:#a69cb3;
+  --pink:#ff5fa2;--orange:#ff8a3d;--yellow:#ffd166;
+  --grad:linear-gradient(90deg,#ff5fa2,#ff8a3d 55%,#ffd166);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Heebo","Rubik","Arial Hebrew",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.tag{display:flex;align-items:center;gap:7px;min-width:0}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px var(--pink);flex:none}
+.tag span{line-height:1.35}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;direction:ltr;background:var(--panel)}
+.lang button{all:unset;cursor:pointer;color:var(--muted);padding:4px 11px;font-size:12px;font-weight:600;transition:background .2s,color .2s}
+.lang button.on{background:var(--grad);color:#1a0f1c}
+.lang button:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+h1{font-size:clamp(21px,4.8vw,32px);line-height:1.15;margin:12px 0 9px;font-weight:800;letter-spacing:-.01em}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13.5px;color:#ddd5e6}
+.q .meta{font-size:10.5px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin-top:12px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,95,162,.07),transparent 60%),var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;direction:ltr}
+canvas{display:block;width:100%;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 13px 10px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.legend .h{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.legend .r{background:transparent;border:1.5px solid var(--yellow)}
+.legend .e{background:#6d6479;width:5px;height:5px}
+.ctrl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease,opacity .5s;opacity:0}
+.ctrl.show{grid-template-rows:1fr;opacity:1}
+.ctrl>div{overflow:hidden}
+.ctrl .in{padding:2px 13px 13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl label{font-size:12.5px;color:var(--text);font-weight:600;white-space:nowrap}
+.ctrl .val{font-variant-numeric:tabular-nums;color:var(--yellow);font-weight:700;font-size:13px;min-width:46px;direction:ltr}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 160px;min-width:0;height:28px;background:transparent;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--grad)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--grad)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 0 0 4px rgba(255,95,162,.35),0 0 16px rgba(255,138,61,.7)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,95,162,.35),0 0 16px rgba(255,138,61,.7)}
+.card{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px 14px}
+.prog{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.prog b{height:4px;flex:1;border-radius:4px;background:var(--line);transition:background .4s}
+.prog b.on{background:var(--grad)}
+.prog .n{font-size:11px;color:var(--muted);margin-inline-start:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stitle{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.stext{font-size:15px;margin:4px 0 10px;min-height:2.9em}
+.fbox{position:relative;border-radius:12px;border:1px solid var(--line);background:#100c17;padding:12px 10px;text-align:center;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:thin}
+.formula{display:inline-block;font-size:clamp(15px,3.9vw,19px);white-space:nowrap;color:var(--text)}
+.formula .katex{font-size:1.22em}
+.fbox.final{border-color:transparent;background:linear-gradient(#120d1a,#120d1a) padding-box,var(--grad) border-box;animation:glow 2.2s ease-in-out infinite}
+.fbox.final .formula{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 0 18px rgba(255,209,102,.55)}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(255,95,162,.45),0 0 46px rgba(255,138,61,.18)}50%{box-shadow:0 0 30px rgba(255,209,102,.6),0 0 70px rgba(255,95,162,.3)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.anim-in{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.readout{margin-top:9px;font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+.readout b{color:var(--yellow);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:12px 14px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .12s,opacity .2s,box-shadow .3s;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.next{background:var(--grad);color:#1a0f1c;box-shadow:0 6px 22px rgba(255,95,162,.28)}
+.next.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 22px rgba(255,95,162,.28)}50%{box-shadow:0 6px 34px rgba(255,138,61,.65)}}
+.next[disabled]{cursor:default;box-shadow:none;animation:none;background:transparent;border:1px solid var(--line);color:var(--yellow)}
+.next[disabled]:active{transform:none}
+.restart{flex:0 0 auto;border:1px solid var(--line);color:var(--text);background:transparent}
+.restart.hot{background:var(--grad);color:#1a0f1c;border-color:transparent;flex:1}
+.foot{margin-top:10px;font-size:11px;color:var(--muted);text-align:center}
+[dir=rtl] .stext,[dir=rtl] .q{font-size:14.5px}
+@media (max-width:420px){
+  .wrap{padding:10px 10px 14px}
+  .q{font-size:13px;padding:10px 11px}
+  .stext{font-size:14px}
+  .btn{font-size:14px;padding:12px 10px}
+  .top{font-size:10.5px}
+}
+@media (max-width:560px){
+  .ctrl .in{gap:4px 12px}
+  .ctrl label{flex:0 0 100%}
+  .ctrl .val{text-align:end}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="tag"><i class="dot"></i><span id="tagline"></span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="he">עב</button>
+    </div>
+  </div>
+
+  <h1 id="title"></h1>
+
+  <div class="q">
+    <div class="meta" id="qmeta"></div>
+    <div id="qtext"></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" aria-label="Animated diagram"></canvas>
+    <div class="legend" id="legend"></div>
+    <div class="ctrl" id="ctrl"><div><div class="in">
+      <label for="sl" id="sllabel"></label>
+      <input type="range" id="sl" min="-2.08" max="2.08" step="0.01" value="0">
+      <span class="val" id="slval">×1.00</span>
+    </div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="prog" id="prog"></div>
+    <div id="sbody">
+      <div class="stitle" id="stitle"></div>
+      <div class="stext" id="stext"></div>
+      <div class="fbox" id="fbox"><span class="formula" id="formula"></span></div>
+    </div>
+    <div class="readout" id="readout"></div>
+    <div class="btns">
+      <button type="button" class="btn next pulse" id="next"></button>
+      <button type="button" class="btn restart" id="restart"></button>
+    </div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- text ---------- */
+var STR = {
+  en:{
+    tag:"Real exam question · Physics of Semiconductor Devices · HUJI",
+    title:'Where do the <span>light-made carriers</span> run out?',
+    meta:"Moed A · Feb 2026 · Question 1 (30 pts) · course 83882",
+    q:'An n-type bar of length <span class="ltr">L ≫ L<sub>p</sub></span> is lit equally at both ends, creating an excess hole concentration <span class="ltr">δp<sub>0</sub></span> at each end. Where is the excess concentration lowest, and where does that point move if the left light changes?',
+    legend:["excess holes (minority)","recombination","electrons (majority)"],
+    slider:"Left light  δp₁/δp₀",
+    next:"Next step →", done:"Solved ✓", restart:"Restart",
+    step:"Step", of:"of",
+    readout:function(r,x){return 'δp₁/δp₀ = <b>'+r+'</b> &nbsp;→&nbsp; x<sub>min</sub> = <b>'+x+' L</b>';},
+    foot:"Drag the slider any time after step 5 · simulation of ~600 random-walking holes",
+    steps:[
+      {t:"Light in", s:"Light hits both ends of an n-type bar and creates extra holes there."},
+      {t:"Diffuse & recombine", s:"The holes spread inward and recombine with electrons on the way."},
+      {t:"Each side decays", s:"From each end, the holes fade out exponentially over one diffusion length L_p = √(D_p τ_p)."},
+      {t:"Add both sides", s:"Add the two sides together: by symmetry, the minimum sits exactly in the middle."},
+      {t:"Unequal light", s:"Make the left light stronger and the minimum gets pushed away from it, to the right."},
+      {t:"Answer", s:"The minimum shifts by L_p/2 times the log of the intensity ratio. Try the slider!"}
+    ]
+  },
+  he:{
+    tag:"שאלת מבחן אמיתית · פיזיקה של התקני מוליכים למחצה · האוניברסיטה העברית",
+    title:'איפה <span>נושאי המטען מהאור</span> נגמרים?',
+    meta:"מועד א׳ · פברואר 2026 · שאלה 1 (30 נק׳) · קורס 83882",
+    q:'מוט מוליך למחצה מסוג n באורך <span class="ltr">L ≫ L<sub>p</sub></span> מואר בעוצמה שווה משני קצותיו, כך שבכל קצה נוצר ריכוז חורים עודפים <span class="ltr">δp<sub>0</sub></span>. היכן ריכוז נושאי המטען העודפים מינימלי, ולאן הנקודה הזו זזה כשמשנים את ההארה משמאל?',
+    legend:["חורים עודפים (מיעוט)","רקומבינציה","אלקטרונים (רוב)"],
+    slider:"עוצמת האור משמאל  δp₁/δp₀",
+    next:"← השלב הבא", done:"נפתר ✓", restart:"התחלה מחדש",
+    step:"שלב", of:"מתוך",
+    readout:function(r,x){return '<span class="ltr">δp₁/δp₀ = <b>'+r+'</b> &nbsp;→&nbsp; x<sub>min</sub> = <b>'+x+' L</b></span>';},
+    foot:"אפשר להזיז את המחוון בכל רגע משלב 5 · סימולציה של כ-600 חורים בהילוך מקרי",
+    steps:[
+      {t:"האור נכנס", s:"אור פוגע בשני קצוות מוט מסוג n ויוצר שם חורים עודפים."},
+      {t:"דיפוזיה ורקומבינציה", s:"החורים מתפזרים פנימה ועוברים רקומבינציה עם אלקטרונים בדרך."},
+      {t:"דעיכה מכל צד", s:"מכל קצה הריכוז דועך אקספוננציאלית לאורך דיפוזיה אחד L_p = √(D_p τ_p)."},
+      {t:"מחברים את הצדדים", s:"מחברים את שני הצדדים: מסימטריה, המינימום נמצא בדיוק באמצע."},
+      {t:"הארה לא שווה", s:"מחזקים את האור משמאל, והמינימום נדחף ממנו ימינה."},
+      {t:"התשובה", s:"המינימום זז ב-L_p/2 כפול הלוגריתם של יחס העוצמות. נסו את המחוון!"}
+    ]
+  }
+};
+var TEX = [
+  ["\\delta p(0)=\\delta p(L)=\\delta p_0", "δp(0) = δp(L) = δp₀"],
+  ["D_p\\,\\frac{d^2\\delta p}{dx^2}-\\frac{\\delta p}{\\tau_p}=0", "D_p·δp'' − δp/τ_p = 0"],
+  ["\\delta p(x)=A\\,e^{-x/L_p}+B\\,e^{x/L_p}", "δp(x) = A·e^(−x/L_p) + B·e^(x/L_p)"],
+  ["\\delta p\\propto\\cosh\\frac{x-L/2}{L_p}\\;\\Rightarrow\\;x_{\\min}=\\frac{L}{2}", "δp ∝ cosh((x−L/2)/L_p) ⇒ x_min = L/2"],
+  ["\\frac{d\\,\\delta p}{dx}=0:\\;\\;\\delta p_1e^{-x/L_p}=\\delta p_0e^{-(L-x)/L_p}", "dδp/dx = 0: δp₁e^(−x/L_p) = δp₀e^(−(L−x)/L_p)"],
+  ["x_{\\min}=\\frac{L}{2}+\\frac{L_p}{2}\\ln\\frac{\\delta p_1}{\\delta p_0}", "x_min = L/2 + (L_p/2)·ln(δp₁/δp₀)"]
+];
+var NSTEPS = TEX.length;
+
+/* ---------- DOM ---------- */
+var $ = function(id){return document.getElementById(id);};
+var cv=$("cv"), ctx=cv.getContext("2d");
+var sl=$("sl"), slval=$("slval"), ctrl=$("ctrl"), nextB=$("next"), restB=$("restart");
+
+function getLang(){
+  var p=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+  return p.indexOf("he")===0||p==="iw" ? "he" : "en";
+}
+var LANG = getLang();
+
+/* ---------- physics (normalised: L = 1) ---------- */
+var LP = 1/6;              // L = 6 Lp  (L >> Lp for the picture)
+var TAU = 1.1;             // visual lifetime [s]
+var DIFF = LP*LP/TAU;      // so that sqrt(D tau) = Lp
+var S1 = Math.sinh(1/LP);
+function dp(x,r){ return (r*Math.sinh((1-x)/LP)+Math.sinh(x/LP))/S1; }  // exact, right end = 1, left end = r
+function xmin(r){
+  var a=0,b=1;               // g(x)= -r cosh((1-x)/Lp)+cosh(x/Lp), increasing
+  for(var i=0;i<50;i++){var m=(a+b)/2; if(-r*Math.cosh((1-m)/LP)+Math.cosh(m/LP)<0)a=m; else b=m;}
+  return (a+b)/2;
+}
+
+/* ---------- state ---------- */
+var st, parts, sparks, photons, hist, histS, majors, accL, accR, accPL, accPR;
+var NB=36;
+function reset(){
+  st={step:0,t0:performance.now(),r:1,rT:1,auto:false,ymax:1.08,burstT:-1};
+  parts=[];sparks=[];photons=[];hist=new Float32Array(NB);histS=new Float32Array(NB);
+  accL=accR=accPL=accPR=0;
+  sl.value=0; updSliderLabel();
+  ctrl.classList.remove("show");
+  renderUI(true);
+  // warm up the simulation so the bar is already full of holes
+  for(var w=0;w<90;w++) update(1/30);
+}
+function prog(k,dur){
+  if(st.step>k) return 1;
+  if(st.step<k) return 0;
+  var p=(performance.now()-st.t0)/(dur||1100); return p<0?0:p>1?1:p;
+}
+function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+
+/* ---------- UI ---------- */
+function renderFormula(i){
+  var el=$("formula");
+  if(window.katex){ try{ katex.render(TEX[i][0],el,{throwOnError:false,displayMode:false}); return; }catch(e){} }
+  el.textContent=TEX[i][1];
+}
+function updSliderLabel(){
+  var r=Math.exp(+sl.value);
+  slval.textContent="×"+r.toFixed(2);
+}
+function renderUI(animate){
+  var S=STR[LANG];
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==="he"?"rtl":"ltr";
+  document.title=LANG==="he"?"התקני מוליכים למחצה · פתרון אינטראקטיבי":"Semiconductor Devices · Interactive exam solution";
+  $("tagline").textContent=S.tag;
+  $("title").innerHTML=S.title;
+  $("qmeta").textContent=S.meta;
+  $("qtext").innerHTML=S.q;
+  $("legend").innerHTML='<span><i class="h"></i>'+S.legend[0]+'</span><span><i class="r"></i>'+S.legend[1]+'</span><span><i class="e"></i>'+S.legend[2]+'</span>';
+  $("sllabel").textContent=S.slider;
+  var b=document.querySelectorAll(".lang button");
+  for(var i=0;i<b.length;i++) b[i].classList.toggle("on",b[i].getAttribute("data-l")===LANG);
+  var pr="";
+  for(var k=0;k<NSTEPS;k++) pr+='<b class="'+(k<=st.step?"on":"")+'"></b>';
+  pr+='<span class="n">'+S.step+" "+(st.step+1)+" "+S.of+" "+NSTEPS+"</span>";
+  $("prog").innerHTML=pr;
+  var s=S.steps[st.step];
+  $("stitle").textContent=s.t;
+  $("stext").innerHTML=s.s.replace(/L_p\/2/g,'<span class="ltr">L<sub>p</sub>/2</span>').replace(/(^|[^>])L_p/g,function(m,a){return a+'<span class="ltr">L<sub>p</sub></span>';}).replace(/L_p/g,'<span class="ltr">L<sub>p</sub></span>').replace(/√\(D_p τ_p\)/g,'<span class="ltr">√(D<sub>p</sub>τ<sub>p</sub>)</span>');
+  renderFormula(st.step);
+  var last=st.step===NSTEPS-1;
+  $("fbox").classList.toggle("final",last);
+  nextB.textContent=last?S.done:S.next;
+  nextB.disabled=last;
+  nextB.classList.toggle("pulse",st.step===0);
+  restB.textContent=S.restart;
+  restB.classList.toggle("hot",last);
+  $("foot").textContent=S.foot;
+  if(animate){var sb=$("sbody");sb.classList.remove("anim-in");void sb.offsetWidth;sb.classList.add("anim-in");}
+  updReadout();
+  postHeight();
+}
+function updReadout(){
+  var el=$("readout");
+  if(st.step<4){el.innerHTML="";return;}
+  el.innerHTML=STR[LANG].readout(st.r.toFixed(2),xmin(st.r).toFixed(2));
+}
+function next(){
+  if(st.step>=NSTEPS-1) return;
+  st.step++; st.t0=performance.now();
+  if(st.step===4){ ctrl.classList.add("show"); st.auto=true; st.rT=3; }
+  if(st.step===5){ st.burstT=performance.now(); }
+  renderUI(true);
+}
+nextB.addEventListener("click",next);
+restB.addEventListener("click",function(){reset();});
+sl.addEventListener("input",function(){ st.auto=false; st.rT=Math.exp(+sl.value); updSliderLabel(); });
+document.addEventListener("keydown",function(e){
+  if(e.target===sl) return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Enter"){ if(document.activeElement&&document.activeElement.tagName==="BUTTON"&&e.key==="Enter")return; e.preventDefault(); next(); }
+});
+var lb=document.querySelectorAll(".lang button");
+for(var i=0;i<lb.length;i++) lb[i].addEventListener("click",function(){
+  var l=this.getAttribute("data-l"); if(l===LANG) return;
+  LANG=l;
+  try{ var u=new URL(location.href); u.searchParams.set("lang",l); history.replaceState(null,"",u.toString()); }catch(e){}
+  renderUI(false);
+});
+
+/* ---------- canvas sizing ---------- */
+var W=0,H=0,DPR=1,G={};
+function resize(){
+  var w=cv.parentElement.clientWidth;
+  var h=Math.round(Math.max(290,Math.min(440,w*0.6)));
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
+  cv.style.height=h+"px";
+  W=w;H=h;
+  var m=Math.max(30,Math.min(64,W*0.075));
+  G={x0:m,x1:W-m,bt:H*0.075,bb:H*0.37,pt:H*0.48,pb:H*0.86,lab:H*0.935};
+  G.bw=G.x1-G.x0; G.bh=G.bb-G.bt;
+  majors=[];
+  var n=Math.round(G.bw*G.bh/170);
+  for(var k=0;k<n;k++) majors.push([Math.random(),Math.random(),Math.random()*6.28]);
+  postHeight();
+}
+if(window.ResizeObserver) new ResizeObserver(function(){resize();}).observe(cv.parentElement);
+window.addEventListener("resize",resize);
+
+function postHeight(){
+  try{ if(window.parent!==window) window.parent.postMessage({type:"semiconductor-lite:height",height:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*"); }catch(e){}
+}
+
+/* ---------- simulation ---------- */
+function gauss(){var u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
+var RATE=62, CAP=720;
+function update(dt){
+  // intensity ratio
+  var lr=Math.log(st.r), lt=Math.log(st.rT);
+  lr+=(lt-lr)*Math.min(1,dt*(st.auto?2.2:9));
+  st.r=Math.exp(lr);
+  if(st.auto){ sl.value=lr.toFixed(2); updSliderLabel(); if(Math.abs(lt-lr)<0.002) st.auto=false; }
+  if(st.step>=4) updReadout();
+  var ym=Math.max(st.r,1)*1.08; st.ymax+=(ym-st.ymax)*Math.min(1,dt*6);
+
+  // spawn holes
+  accL+=RATE*st.r*dt; accR+=RATE*dt;
+  while(accL>=1){accL--; if(parts.length<CAP) parts.push({x:Math.random()*0.012,y:Math.random(),a:0});}
+  while(accR>=1){accR--; if(parts.length<CAP) parts.push({x:1-Math.random()*0.012,y:Math.random(),a:0});}
+  // move / recombine
+  var sx=Math.sqrt(2*DIFF*dt), sy=Math.sqrt(2*0.02*dt), pk=dt/TAU;
+  for(var k=0;k<NB;k++) hist[k]=0;
+  for(var i=parts.length-1;i>=0;i--){
+    var p=parts[i];
+    p.x+=gauss()*sx; p.y+=gauss()*sy; p.a+=dt;
+    if(p.x<0)p.x=-p.x; if(p.x>1)p.x=2-p.x;
+    if(p.y<0)p.y=-p.y; if(p.y>1)p.y=2-p.y;
+    if(Math.random()<pk){
+      if(sparks.length<70&&Math.random()<0.7) sparks.push({x:p.x,y:p.y,t:0});
+      parts[i]=parts[parts.length-1]; parts.pop(); continue;
+    }
+    var b=Math.min(NB-1,Math.floor(p.x*NB)); hist[b]++;
+  }
+  for(k=0;k<NB;k++) histS[k]+=(hist[k]-histS[k])*Math.min(1,dt*2.5);
+  for(i=sparks.length-1;i>=0;i--){sparks[i].t+=dt; if(sparks[i].t>0.4){sparks[i]=sparks[sparks.length-1];sparks.pop();}}
+  // photons
+  accPL+=16*st.r*dt; accPR+=16*dt;
+  while(accPL>=1){accPL--; if(photons.length<80) photons.push({s:0,side:0,y:Math.random(),ph:Math.random()*6});}
+  while(accPR>=1){accPR--; if(photons.length<80) photons.push({s:0,side:1,y:Math.random(),ph:Math.random()*6});}
+  for(i=photons.length-1;i>=0;i--){photons[i].s+=dt*1.9; if(photons[i].s>=1){photons[i]=photons[photons.length-1];photons.pop();}}
+}
+
+/* ---------- drawing helpers ---------- */
+function X(x){return G.x0+x*G.bw;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function sub(txt,s,x,y,align,col,size){
+  ctx.font="600 "+size+"px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";
+  var w1=ctx.measureText(txt).width;
+  ctx.font="600 "+Math.round(size*0.72)+"px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";
+  var w2=ctx.measureText(s).width, tw=w1+w2+1;
+  var sx=align==="center"?x-tw/2:align==="right"?x-tw:x;
+  ctx.fillStyle=col; ctx.textAlign="left";
+  ctx.font="600 "+size+"px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"; ctx.fillText(txt,sx,y);
+  ctx.font="600 "+Math.round(size*0.72)+"px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"; ctx.fillText(s,sx+w1+1,y+size*0.28);
+}
+function curvePath(f,a,b,n){
+  ctx.beginPath();
+  for(var i=0;i<=n;i++){var x=a+(b-a)*i/n; var y=G.pb-(f(x)/st.ymax)*(G.pb-G.pt); if(i===0)ctx.moveTo(X(x),y); else ctx.lineTo(X(x),y);}
+}
+
+/* ---------- draw ---------- */
+function draw(now){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  var t=now/1000, r=st.r;
+  var p1=prog(1,900), p2=ease(prog(2,1100)), p3=ease(prog(3,1200)), p5=prog(5,1);
+
+  /* light sources */
+  var IL=Math.min(1,0.3+0.7*Math.min(r,4)/4*1.6), IR=Math.min(1,0.3+0.7*1/4*1.6);
+  [[0,IL],[1,IR]].forEach(function(s){
+    var side=s[0], I=s[1];
+    var ex=side?G.x1:G.x0, cx=side?W-G.x0*0.42:G.x0*0.42, cy=(G.bt+G.bb)/2;
+    var gr=ctx.createLinearGradient(cx,0,ex,0);
+    gr.addColorStop(0,"rgba(255,209,102,"+(0.55*I)+")"); gr.addColorStop(1,"rgba(255,209,102,"+(0.08*I)+")");
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.moveTo(cx,cy-6); ctx.lineTo(ex,G.bt+2); ctx.lineTo(ex,G.bb-2); ctx.lineTo(cx,cy+6); ctx.closePath(); ctx.fill();
+    var rg=ctx.createRadialGradient(cx,cy,0,cx,cy,16+10*I);
+    rg.addColorStop(0,"rgba(255,240,200,"+(0.95*I+0.05)+")"); rg.addColorStop(0.35,"rgba(255,209,102,"+(0.7*I)+")"); rg.addColorStop(1,"rgba(255,138,61,0)");
+    ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(cx,cy,16+10*I,0,6.2832); ctx.fill();
+    // edge glow inside bar
+    var eg=ctx.createRadialGradient(ex,cy,0,ex,cy,G.bh*0.9);
+    eg.addColorStop(0,"rgba(255,209,102,"+(0.22*I)+")"); eg.addColorStop(1,"rgba(255,209,102,0)");
+    ctx.fillStyle=eg; ctx.fillRect(side?ex-G.bh:ex,G.bt,G.bh,G.bh);
+  });
+  // photons
+  ctx.strokeStyle="rgba(255,226,150,.9)"; ctx.lineWidth=1.4;
+  photons.forEach(function(p){
+    var cx=p.side?W-G.x0*0.42:G.x0*0.42, ex=p.side?G.x1:G.x0, cy=(G.bt+G.bb)/2;
+    var x=cx+(ex-cx)*p.s, yy=cy+(G.bt+4+p.y*(G.bh-8)-cy)*p.s;
+    ctx.globalAlpha=Math.sin(p.s*3.14);
+    ctx.beginPath();
+    for(var k=0;k<=8;k++){var dx=(p.side?1:-1)*k*1.4; var px=x+dx, py=yy+Math.sin(k*1.2+p.ph+t*20)*2; if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+    ctx.stroke();
+  });
+  ctx.globalAlpha=1;
+
+  /* bar */
+  rr(G.x0,G.bt,G.bw,G.bh,10);
+  var bg=ctx.createLinearGradient(0,G.bt,0,G.bb); bg.addColorStop(0,"#211a2e"); bg.addColorStop(1,"#1a1424");
+  ctx.fillStyle=bg; ctx.fill(); ctx.strokeStyle="#3a3049"; ctx.lineWidth=1; ctx.stroke();
+  ctx.save(); rr(G.x0,G.bt,G.bw,G.bh,10); ctx.clip();
+  // majority electrons
+  ctx.fillStyle="rgba(166,156,179,.28)";
+  for(var i=0;i<majors.length;i++){var m=majors[i]; ctx.fillRect(X(m[0])+Math.sin(t*1.3+m[2])*1.2-0.8,G.bt+4+m[1]*(G.bh-8)+Math.cos(t*1.1+m[2])*1.2-0.8,1.6,1.6);}
+  ctx.font="600 10px system-ui,sans-serif"; ctx.fillStyle="rgba(166,156,179,.55)"; ctx.textAlign="right";
+  ctx.fillText("n-Si",G.x1-8,G.bb-7);
+  // sparks
+  var sk=p1>0?1+0.6*p1:1;
+  sparks.forEach(function(s){var a=1-s.t/0.4; ctx.strokeStyle="rgba(255,209,102,"+(a*0.85)+")"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X(s.x),G.bt+4+s.y*(G.bh-8),(1.5+9*s.t/0.4)*sk,0,6.2832); ctx.stroke();});
+  // holes
+  ctx.globalCompositeOperation="lighter";
+  for(i=0;i<parts.length;i++){
+    var p=parts[i], px=X(p.x), py=G.bt+4+p.y*(G.bh-8);
+    var fa=Math.min(1,p.a*6);
+    ctx.fillStyle="rgba(255,95,162,"+(0.16*fa)+")"; ctx.beginPath(); ctx.arc(px,py,5,0,6.2832); ctx.fill();
+    ctx.fillStyle=p.a>0.9?"rgba(255,160,110,"+fa+")":"rgba(255,140,190,"+fa+")"; ctx.beginPath(); ctx.arc(px,py,1.8,0,6.2832); ctx.fill();
+  }
+  ctx.globalCompositeOperation="source-over";
+  // diffusion chevrons
+  if(p1>0){
+    var cy=(G.bt+G.bb)/2;
+    for(var s=0;s<2;s++){
+      for(var k=0;k<3;k++){
+        var ph=((t*0.9+k/3)%1), d=G.bw*(0.06+0.22*ph);
+        var x=s?G.x1-d:G.x0+d, dir=s?-1:1;
+        ctx.strokeStyle="rgba(244,240,247,"+(0.75*p1*Math.sin(ph*3.14))+")"; ctx.lineWidth=2.2; ctx.lineCap="round";
+        ctx.beginPath(); ctx.moveTo(x-dir*5,cy-7); ctx.lineTo(x+dir*3,cy); ctx.lineTo(x-dir*5,cy+7); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+
+  /* plot */
+  var py0=G.pb, ph_=G.pb-G.pt;
+  ctx.strokeStyle="#2a2236"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(G.x0,py0+0.5); ctx.lineTo(G.x1,py0+0.5); ctx.stroke();
+  ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(G.x0+0.5,G.pt-4); ctx.lineTo(G.x0+0.5,py0); ctx.moveTo(G.x1-0.5,G.pt-4); ctx.lineTo(G.x1-0.5,py0); ctx.stroke(); ctx.setLineDash([]);
+  // labels
+  var fs=Math.max(10,Math.min(12,W/48));
+  ctx.font="600 "+fs+"px system-ui,sans-serif"; ctx.fillStyle="#a69cb3"; ctx.textAlign="center";
+  ctx.fillText("0",G.x0,G.lab); ctx.fillText("L",G.x1,G.lab); ctx.fillText("L/2",X(0.5),G.lab);
+  ctx.beginPath(); ctx.moveTo(X(0.5),py0); ctx.lineTo(X(0.5),py0+4); ctx.strokeStyle="#4a3f5a"; ctx.stroke();
+  ctx.textAlign="left"; ctx.fillStyle="#a69cb3"; ctx.fillText("δp(x)",G.x0+6,G.pt-6);
+
+  if(st.step<2){
+    // hint: dotted placeholder that breathes
+    ctx.fillStyle="rgba(166,156,179,"+(0.25+0.15*Math.sin(t*2))+")"; ctx.textAlign="center"; ctx.font="500 "+fs+"px system-ui,sans-serif";
+    ctx.fillText(LANG==="he"?"…פרופיל הריכוז יופיע כאן":"concentration profile appears here…",X(0.5),(G.pt+G.pb)/2);
+  }
+
+  // histogram of simulated holes (matches theory)
+  if(p2>0){
+    var tsum=0,hsum=0; for(var b=0;b<NB;b++){tsum+=dp((b+0.5)/NB,r); hsum+=histS[b];}
+    var sc=hsum>0?tsum/hsum:0, bw=G.bw/NB;
+    for(b=0;b<NB;b++){
+      var v=histS[b]*sc, hh=Math.min(ph_*1.05,(v/st.ymax)*ph_);
+      var g=ctx.createLinearGradient(0,py0-hh,0,py0); g.addColorStop(0,"rgba(255,95,162,"+(0.30*p2)+")"); g.addColorStop(1,"rgba(255,95,162,"+(0.04*p2)+")");
+      ctx.fillStyle=g; ctx.fillRect(G.x0+b*bw+1,py0-hh,bw-2,hh);
+    }
+  }
+  // individual exponentials
+  if(p2>0){
+    ctx.setLineDash([5,5]); ctx.lineWidth=2;
+    var fade=st.step>=3?Math.max(0.35,1-p3*0.65):1;
+    ctx.globalAlpha=fade;
+    ctx.strokeStyle="#ff5fa2"; curvePath(function(x){return r*Math.exp(-x/LP);},0,p2,90); ctx.stroke();
+    ctx.strokeStyle="#ff8a3d"; curvePath(function(x){return Math.exp(-(1-x)/LP);},1,1-p2,90); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha=1;
+    if(st.step===2&&p2>0.6){
+      ctx.globalAlpha=(p2-0.6)/0.4;
+      sub("L","p",X(LP/2),py0-(r*Math.exp(-0.5)/st.ymax)*ph_-8,"center","#ff5fa2",fs);
+      ctx.globalAlpha=1;
+    }
+  }
+  // exact sum
+  if(p3>0){
+    var f=function(x){return dp(x,r);};
+    var lg=ctx.createLinearGradient(G.x0,0,G.x1,0); lg.addColorStop(0,"#ff5fa2"); lg.addColorStop(0.55,"#ff8a3d"); lg.addColorStop(1,"#ffd166");
+    // fill
+    curvePath(f,0,p3,160); ctx.lineTo(X(p3),py0); ctx.lineTo(G.x0,py0); ctx.closePath();
+    var fg=ctx.createLinearGradient(0,G.pt,0,py0); fg.addColorStop(0,"rgba(255,138,61,.20)"); fg.addColorStop(1,"rgba(255,95,162,0)");
+    ctx.fillStyle=fg; ctx.fill();
+    if(st.step>=5){ctx.shadowColor="rgba(255,138,61,.9)"; ctx.shadowBlur=14+6*Math.sin(t*3);}
+    ctx.strokeStyle=lg; ctx.lineWidth=3; ctx.lineJoin="round";
+    curvePath(f,0,p3,160); ctx.stroke(); ctx.shadowBlur=0;
+
+    // minimum marker
+    var mA=Math.max(0,(p3-0.75)/0.25);
+    if(mA>0){
+      var xm=xmin(r), mx=X(xm), my=py0-(dp(xm,r)/st.ymax)*ph_;
+      ctx.globalAlpha=mA;
+      ctx.setLineDash([3,4]); ctx.strokeStyle="rgba(255,209,102,.75)"; ctx.lineWidth=1.3;
+      ctx.beginPath(); ctx.moveTo(mx,G.bt-2); ctx.lineTo(mx,py0); ctx.stroke(); ctx.setLineDash([]);
+      var pr=6+2*Math.sin(t*4);
+      var rg=ctx.createRadialGradient(mx,my,0,mx,my,pr*3); rg.addColorStop(0,"rgba(255,209,102,.9)"); rg.addColorStop(1,"rgba(255,209,102,0)");
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(mx,my,pr*3,0,6.2832); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(mx,my,3.6,0,6.2832); ctx.fill();
+      // label box
+      var lab=" = "+xm.toFixed(2)+" L", F1="700 "+fs+"px system-ui,sans-serif", F2="700 "+Math.round(fs*0.72)+"px system-ui,sans-serif";
+      ctx.font=F1; var wx=ctx.measureText("x").width, wl=ctx.measureText(lab).width;
+      ctx.font=F2; var wm=ctx.measureText("min").width;
+      var tw=wx+wm+wl+20, lx=Math.min(G.x1-tw/2,Math.max(G.x0+tw/2,mx)), ly=my-22, tx=lx-tw/2+10;
+      rr(lx-tw/2,ly-fs-1,tw,fs+11,7); ctx.fillStyle="rgba(12,9,18,.88)"; ctx.fill(); ctx.strokeStyle="rgba(255,209,102,.6)"; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle="#ffd166"; ctx.textAlign="left";
+      ctx.font=F1; ctx.fillText("x",tx,ly+1);
+      ctx.font=F2; ctx.fillText("min",tx+wx+1,ly+1+fs*0.3);
+      ctx.font=F1; ctx.fillText(lab,tx+wx+wm+2,ly+1);
+      // shift arrow from centre
+      if(st.step>=4&&Math.abs(xm-0.5)>0.01){
+        var cxm=X(0.5), ay=py0-10, dir=xm>0.5?1:-1;
+        ctx.strokeStyle="rgba(255,209,102,.9)"; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(cxm,ay); ctx.lineTo(mx-dir*3,ay); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(mx-dir*3,ay); ctx.lineTo(mx-dir*9,ay-4); ctx.moveTo(mx-dir*3,ay); ctx.lineTo(mx-dir*9,ay+4); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cxm,ay,2.5,0,6.2832); ctx.fillStyle="rgba(255,209,102,.9)"; ctx.fill();
+      }
+      // burst on final step
+      if(st.burstT>0){
+        var bt=(now-st.burstT)/1000;
+        if(bt<1.6){for(var q=0;q<3;q++){var tt=bt-q*0.18; if(tt>0&&tt<1.1){ctx.strokeStyle="rgba(255,"+(209-q*40)+","+(102+q*30)+","+(1-tt/1.1)+")"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(mx,my,6+tt*70,0,6.2832); ctx.stroke();}}}
+      }
+      ctx.globalAlpha=1;
+    }
+  }
+}
+
+/* ---------- loop ---------- */
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(0.05,(now-last)/1000); last=now;
+  update(dt); draw(now);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- boot ---------- */
+resize(); reset();
+requestAnimationFrame(function(n){last=n;frame(n);});
+// KaTeX (optional): re-render formula when it arrives
+var ks=document.createElement("script");
+ks.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"; ks.crossOrigin="anonymous"; ks.async=true;
+ks.onload=function(){renderFormula(st.step);postHeight();};
+document.head.appendChild(ks);
+window.addEventListener("load",postHeight);
+})();
+</script>
+</body>
+</html>

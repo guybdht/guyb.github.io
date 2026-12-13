@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sampling &amp; aliasing · live</title>
+<style>
+:root{--bg:#0c0912;--panel:#16111f;--line:#2a2236;--text:#f4f0f7;--muted:#a69cb3;--pink:#ff5fa2;--orange:#ff8a3d;--yellow:#ffd166;--cyan:#5fe3ff;
+--grad:linear-gradient(90deg,#ff5fa2,#ff8a3d 55%,#ffd166)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Heebo","Rubik",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}
+.tag{display:flex;align-items:center;gap:7px}.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px var(--pink);flex:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;direction:ltr;background:var(--panel);flex:none}
+.lang button{all:unset;cursor:pointer;color:var(--muted);padding:4px 11px;font-size:12px;font-weight:600}
+.lang button.on{background:var(--grad);color:#1a0f1c}
+h1{font-size:clamp(21px,4.8vw,32px);line-height:1.15;margin:12px 0 6px;font-weight:800}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stage{background:radial-gradient(120% 90% at 50% 0%,rgba(95,227,255,.06),transparent 60%),var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;direction:ltr;position:relative}
+canvas{display:block;width:100%;touch-action:pan-y}
+.badge{position:absolute;top:12px;left:12px;font:700 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;background:rgba(12,9,18,.85);border:1px solid var(--line);transition:border-color .3s,color .3s}
+.badge.ok{color:#6fe3a5;border-color:rgba(111,227,165,.5)}
+.badge.bad{color:var(--cyan);border-color:rgba(95,227,255,.6);box-shadow:0 0 18px rgba(95,227,255,.35)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 13px 10px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.ctrl{padding:4px 13px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl label{font-size:12.5px;font-weight:600;white-space:nowrap}
+.val{font-variant-numeric:tabular-nums;color:var(--yellow);font-weight:700;font-size:13px;min-width:64px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 160px;min-width:0;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#5fe3ff 0 28.5%,#ff5fa2 28.5%,#ff8a3d 70%,#ffd166)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#5fe3ff 0 28.5%,#ff5fa2 28.5%,#ff8a3d 70%,#ffd166)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 0 0 4px rgba(255,95,162,.35),0 0 16px rgba(255,138,61,.7)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+.card{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:15px;min-height:3.6em}
+.card b{color:var(--yellow)}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:12px 14px;border-radius:12px;font-weight:700;font-size:15px;background:var(--grad);color:#1a0f1c;box-shadow:0 6px 22px rgba(255,95,162,.28)}
+.btn.ghost{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.foot{margin-top:10px;font-size:11px;color:var(--muted);text-align:center}
+@media(max-width:560px){.ctrl label{flex:0 0 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="tag"><i class="dot"></i><span id="tag"></span></div>
+    <div class="lang"><button data-l="en">EN</button><button data-l="he">עב</button></div></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="badge" id="badge"></div>
+    <div class="legend" id="legend"></div>
+    <div class="ctrl"><label for="sl" id="sllabel"></label><input type="range" id="sl" min="0" max="1" step="0.001" value="0.85"><span class="val" id="val"></span></div>
+  </div>
+  <div class="card" id="explain"></div>
+  <div class="btns"><button class="btn" id="play"></button><button class="btn ghost" id="stop"></button></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var STR={
+ en:{tag:"Signals & Systems · HUJI · built by Guy Berger",title:'Sample too slowly and the signal <span>lies to you</span>',
+  sub:"The pink wave is real. The dots are what a sampler sees. The blue wave is what you can rebuild from the dots alone.",
+  legend:["real signal","samples","what the samples say"],slider:"Samples per cycle",
+  ok:function(n){return "✓ "+n+" samples / cycle: faithful"},bad:function(f){return "✗ aliased: looks "+f+"× slower"},
+  exOk:"Above <b>2 samples per cycle</b> (the Nyquist rate) the dots pin down the real wave exactly.",
+  exEdge:"Right at the edge: <b>2 samples per cycle</b> is the bare minimum.",
+  exBad:function(f,d){return "Below 2 samples per cycle the dots fit a <b>slower, fake wave</b> just as well. It even drifts the "+(d?"same":"other")+" way. This is why wagon wheels spin backwards on film."},
+  play:"▶ Sweep it",pause:"❚❚ Pause",stop:"Reset",foot:"Real-time ideal (sinc) reconstruction from the samples on screen"},
+ he:{tag:"אותות ומערכות · האוניברסיטה העברית · נבנה ע״י גיא ברגר",title:'דוגמים לאט מדי, <span>והאות משקר לכם</span>',
+  sub:"הגל הוורוד הוא האמיתי. הנקודות הן מה שהדוגם רואה. הגל הכחול הוא מה שאפשר לשחזר מהנקודות בלבד.",
+  legend:["האות האמיתי","הדגימות","מה שהדגימות אומרות"],slider:"דגימות למחזור",
+  ok:function(n){return "✓ "+n+" דגימות למחזור: נאמן"},bad:function(f){return "✗ קיפול: נראה איטי פי "+f},
+  exOk:"מעל <b>2 דגימות למחזור</b> (קצב נייקוויסט) הנקודות קובעות בדיוק את הגל האמיתי.",
+  exEdge:"בדיוק על הגבול: <b>2 דגימות למחזור</b> זה המינימום.",
+  exBad:function(f,d){return "מתחת ל-2 דגימות למחזור הנקודות מתאימות באותה מידה ל<b>גל איטי ומזויף</b>. הוא אפילו נע "+(d?"לאותו כיוון":"לכיוון ההפוך")+". בגלל זה גלגלי עגלה מסתובבים אחורה בסרטים."},
+  play:"▶ הפעלה",pause:"❚❚ עצירה",stop:"איפוס",foot:"שחזור אידיאלי (sinc) בזמן אמת מהדגימות שעל המסך"}
+};
+var $=function(i){return document.getElementById(i)};
+var LANG=((new URLSearchParams(location.search).get("lang")||"").indexOf("he")===0)?"he":"en";
+var cv=$("cv"),ctx=cv.getContext("2d"),sl=$("sl");
+// slider u in [0,1] -> samples per cycle n in [1.15, 8] (log)
+var NMIN=1.15,NMAX=8;
+function nOf(u){return NMIN*Math.pow(NMAX/NMIN,u)}
+function uOf(n){return Math.log(n/NMIN)/Math.log(NMAX/NMIN)}
+var st={u:+sl.value,auto:true,dir:-1,playing:true,t:0};
+var W,H,DPR;
+function resize(){var w=cv.parentElement.clientWidth;var h=Math.round(Math.max(250,Math.min(400,w*0.52)));DPR=Math.min(2,devicePixelRatio||1);
+ cv.width=w*DPR;cv.height=h*DPR;cv.style.height=h+"px";W=w;H=h;post();}
+function post(){try{if(parent!==window)parent.postMessage({type:"lite:height",id:"aliasing",height:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")}catch(e){}}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cv.parentElement);addEventListener("resize",resize);
+
+var F0=1, CYC=4; // 4 cycles visible
+function aliasInfo(n){ // fs = n (cycles normalised f0=1)
+ var fs=n, k=Math.round(F0/fs), fa=F0-k*fs; return {fa:Math.abs(fa),same:fa>0};
+}
+function ui(){
+ var S=STR[LANG];document.documentElement.lang=LANG;document.documentElement.dir=LANG==="he"?"rtl":"ltr";
+ $("tag").textContent=S.tag;$("title").innerHTML=S.title;$("sub").textContent=S.sub;$("sllabel").textContent=S.slider;
+ $("legend").innerHTML='<span><i style="background:#ff5fa2;box-shadow:0 0 6px #ff5fa2"></i>'+S.legend[0]+'</span><span><i style="background:#ffd166;width:7px;height:7px;border-radius:50%"></i>'+S.legend[1]+'</span><span><i style="background:#5fe3ff"></i>'+S.legend[2]+'</span>';
+ $("play").textContent=st.playing?S.pause:S.play;$("stop").textContent=S.stop;$("foot").textContent=S.foot;
+ document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===LANG)});
+ readout();post();
+}
+var lastKey="";
+function readout(){
+ var S=STR[LANG],n=nOf(st.u),a=aliasInfo(n),bad=n<1.98,edge=!bad&&n<2.1;
+ $("val").textContent=n.toFixed(2);
+ var b=$("badge");b.className="badge "+(bad?"bad":"ok");b.textContent=bad?S.bad((1/Math.max(a.fa,0.02)).toFixed(1)):S.ok(n.toFixed(1));
+ var key=(bad?"b"+a.same:edge?"e":"o")+LANG;
+ if(key!==lastKey){lastKey=key;$("explain").innerHTML=bad?S.exBad(0,a.same):edge?S.exEdge:S.exOk;post();}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){LANG=b.dataset.l;lastKey="";ui();})});
+sl.addEventListener("input",function(){st.u=+sl.value;st.auto=false;st.playing=false;ui();});
+$("play").addEventListener("click",function(){st.playing=!st.playing;st.auto=st.playing;ui();});
+$("stop").addEventListener("click",function(){st.u=0.85;sl.value=0.85;st.dir=-1;st.playing=true;st.auto=true;ui();});
+
+function draw(dt){
+ if(st.auto&&st.playing){st.u+=st.dir*dt*0.075;if(st.u<0.02){st.u=0.02;st.dir=1}if(st.u>0.9){st.u=0.9;st.dir=-1}sl.value=st.u.toFixed(3);readout();}
+ st.t+=dt;
+ var n=nOf(st.u),fs=n*F0,T=1/fs, ph=st.t*0.35*2*Math.PI; // signal drifts
+ var x=function(t){return Math.sin(2*Math.PI*F0*t-ph)};
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ var m=Math.max(16,W*0.03),y0=H*0.5,A=H*0.32,T0=0,T1=CYC;
+ var X=function(t){return m+(t-T0)/(T1-T0)*(W-2*m)},Y=function(v){return y0-v*A};
+ // grid
+ ctx.strokeStyle="#2a2236";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m,y0+.5);ctx.lineTo(W-m,y0+.5);ctx.stroke();
+ // sample instants
+ var k0=Math.floor((T0-12)/T),k1=Math.ceil((T1+12)/T),S=[];
+ for(var k=k0;k<=k1;k++){var tk=k*T;S.push([tk,x(tk)]);}
+ // reconstruction (sinc)
+ var bad=n<1.98;
+ var rec=function(t){var s=0;for(var i=0;i<S.length;i++){var u=(t-S[i][0])/T;s+=S[i][1]*(Math.abs(u)<1e-6?1:Math.sin(Math.PI*u)/(Math.PI*u));}return s};
+ // real signal glow
+ ctx.save();ctx.lineJoin="round";
+ ctx.shadowColor="rgba(255,95,162,.9)";ctx.shadowBlur=bad?8:16;ctx.strokeStyle=bad?"rgba(255,95,162,.55)":"#ff5fa2";ctx.lineWidth=3;
+ ctx.beginPath();for(var px=0;px<=W-2*m;px+=2){var t=T0+px/(W-2*m)*(T1-T0);var yy=Y(x(t));px?ctx.lineTo(m+px,yy):ctx.moveTo(m+px,yy);}ctx.stroke();ctx.restore();
+ // reconstructed
+ ctx.save();ctx.shadowColor="rgba(95,227,255,.9)";ctx.shadowBlur=bad?18:6;ctx.strokeStyle=bad?"#5fe3ff":"rgba(95,227,255,.55)";ctx.lineWidth=bad?3.2:2;ctx.setLineDash(bad?[]:[6,6]);
+ ctx.beginPath();for(px=0;px<=W-2*m;px+=3){t=T0+px/(W-2*m)*(T1-T0);yy=Y(Math.max(-1.25,Math.min(1.25,rec(t))));px?ctx.lineTo(m+px,yy):ctx.moveTo(m+px,yy);}ctx.stroke();ctx.restore();
+ // samples
+ for(var i=0;i<S.length;i++){var tk2=S[i][0];if(tk2<T0-1e-9||tk2>T1+1e-9)continue;var sx=X(tk2),sy=Y(S[i][1]);
+  ctx.strokeStyle="rgba(255,209,102,.35)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,y0);ctx.lineTo(sx,sy);ctx.stroke();
+  var g=ctx.createRadialGradient(sx,sy,0,sx,sy,12);g.addColorStop(0,"rgba(255,209,102,.8)");g.addColorStop(1,"rgba(255,209,102,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,12,0,6.283);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.6,0,6.283);ctx.fill();}
+}
+var last=performance.now();
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;draw(dt);requestAnimationFrame(frame)}
+resize();ui();requestAnimationFrame(function(n){last=n;frame(n)});addEventListener("load",post);
+})();
+</script>
+</body>
+</html>

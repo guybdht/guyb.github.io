@@ -124,6 +124,18 @@ footer h2{font-size:clamp(34px,5vw,60px)}
 #mod .cap{font-weight:700;font-size:17px}
 #mod .go{display:flex;gap:16px;flex-wrap:wrap;font-weight:700}
 #mod .x{position:absolute;top:-14px;inset-inline-end:-10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink,#fff);font-size:22px;cursor:pointer}
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ptab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px;color:var(--mute);transition:all .2s}
+.ptab .pn{font-size:12px;color:var(--y);opacity:.8}
+.ptab:hover{color:var(--ink);border-color:var(--p)}
+.ptab.on{background:var(--grad);color:#1a0b14;border-color:transparent;box-shadow:0 8px 26px rgba(255,95,162,.3)}
+.ptab.on .pn{color:#1a0b14}
+.ptab:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.pframe{border:1px solid var(--line);border-radius:22px;background:#0c0912;padding:6px;box-shadow:0 30px 80px -30px rgba(255,95,162,.35)}
+.pframe iframe[hidden]{display:none}
+.pframe iframe{display:block;width:100%;border:0;border-radius:16px;height:640px;background:#0c0912}
+.more a{margin-inline-start:14px}
+@media(max-width:600px){.ptab{flex:1 1 100%;font-size:14.5px}.pframe{padding:3px;border-radius:18px}}
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--panel)}
 .feat video{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;border-radius:16px;background:#000}
 .feat .tag{font-size:14px;color:var(--y);font-weight:700}
@@ -140,8 +152,8 @@ footer h2{font-size:clamp(34px,5vw,60px)}
 <nav><div class="wrap">
   <a class="brand g" href="#top">Guy Berger</a>
   <div class="links">
+    <a href="#play" data-t="navPlay">Playground</a>
     <a href="#study" data-t="navStudy">Study system</a>
-    <a href="#labs" data-t="navLabs">Labs</a>
     <a href="#hardware" data-t="navHw">Hardware</a>
     <a href="#about" data-t="navAbout">Experience</a>
     <a href="#content" data-t="navContent">Content</a>
@@ -168,42 +180,38 @@ footer h2{font-size:clamp(34px,5vw,60px)}
       <div><b class="g">4</b><span data-t="f3">live study tools on this page</span></div>
     </div>
     <div class="cta">
-      <a class="btn main" href="#study" data-t="cta1">See the work</a>
+      <a class="btn main" href="#play" data-t="cta1">See the work</a>
       <a class="btn" href="cv/Guy_Berger_CV.pdf" target="_blank" rel="noopener" data-t="cvBtn">Download CV</a>
       <a class="btn" href="https://www.linkedin.com/in/guy-berger-2b6832226" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
     </div>
   </div>
 </div></header>
 
+<section class="band" id="play"><div class="wrap">
+  <div class="head">
+    <h2 data-t="pTitle">Playground</h2>
+    <p class="lead" data-t="pLead">Three things I built, each understandable in 30 seconds. Everything runs live in your browser: press a button, drag a slider.</p>
+  </div>
+  <div class="ptabs" role="tablist">
+    <button type="button" class="ptab on" data-k="semi" role="tab"><span class="pn">01</span><span data-t="pt1">Semiconductor exam, solved live</span></button>
+    <button type="button" class="ptab" data-k="alias" role="tab"><span class="pn">02</span><span data-t="pt2">When signals lie</span></button>
+    <button type="button" class="ptab" data-k="cmos" role="tab"><span class="pn">03</span><span data-t="pt3">The switch inside every chip</span></button>
+  </div>
+  <div class="pframe">
+    <iframe data-k="semi" data-src="demos/semiconductor-lite.html" title="Semiconductor exam question, interactive solution" loading="lazy"></iframe>
+    <iframe data-k="alias" data-src="demos/aliasing-lite.html" title="Sampling and aliasing toy" loading="lazy" hidden></iframe>
+    <iframe data-k="cmos" data-src="demos/circuit-lite.html" title="CMOS inverter, live" loading="lazy" hidden></iframe>
+  </div>
+  <p class="more"><span data-t="moreL">Want the full depth? Complete study guides and labs (Hebrew):</span><a href="demos/solid-state-guide.html" target="_blank" rel="noopener" data-t="moreA1">Solid-state guide ↗</a><a href="demos/sampling-lab.html" target="_blank" rel="noopener" data-t="moreA2">Sampling lab ↗</a><a href="demos/multirate-lab.html" target="_blank" rel="noopener" data-t="moreA">Multirate lab ↗</a></p>
+</div></section>
+
 <section class="band alt" id="study"><div class="wrap">
   <div class="head">
     <h2 data-t="sTitle">A study system built with Claude</h2>
-    <p class="lead" data-t="sLead">Most students use AI to get answers. I use it to build the material I wish every course had, then I learn from it. Each piece below is real and opens live.</p>
+    <p class="lead" data-t="sLead">Most students use AI to get answers. I use it to build the material I wish every course had, then I learn from it. Each piece below is real.</p>
   </div>
   <div class="cards" id="cards"></div>
   <p class="note" data-t="heNote">The study material itself is in Hebrew, written for my courses at HUJI.</p>
-</div></section>
-
-<section class="band" id="labs"><div class="wrap">
-  <div class="head">
-    <h2 data-t="lTitle">Interactive labs</h2>
-    <p class="lead" data-t="lLead">Formulas click when you can move them. Each lab is one self-contained page: change a parameter and every plot is recomputed from the signal itself. No background needed to try this one.</p>
-  </div>
-  <div class="feat">
-    <div>
-      <span class="tag" data-t="fTag">Signal processing · start here</span>
-      <h3 data-t="fT">Sampling &amp; aliasing, live</h3>
-      <p data-t="fD">Every engineer learns that you must sample faster than twice the frequency. Here you watch what happens when you don't.</p>
-      <ol>
-        <li data-t="f1"><b>Press "Watch it alias".</b> A 300 Hz cosine is sampled at a falling rate.</li>
-        <li data-t="f2"><b>Above 600 Hz</b> the samples rebuild the real signal.</li>
-        <li data-t="f3"><b>Below 600 Hz</b> they rebuild a slower, fake signal: that is aliasing.</li>
-      </ol>
-      <a class="btn main" href="demos/sampling-lab.html" target="_blank" rel="noopener" data-t="fBtn">Try the lab ↗</a>
-    </div>
-    <video src="media/loop_sampling.mp4" poster="media/loop_sampling.jpg" autoplay muted loop playsinline></video>
-  </div>
-  <p class="more"><span data-t="moreL">More labs:</span><a href="demos/multirate-lab.html" target="_blank" rel="noopener" data-t="moreA">Multirate filter chain ↗</a></p>
 </div></section>
 
 <section class="band alt" id="hardware"><div class="wrap">
@@ -307,24 +315,24 @@ footer h2{font-size:clamp(34px,5vw,60px)}
 /* To add a project: copy one object in CARDS, change the text in both languages, and point video / href at the new file. */
 const CARDS=[
  {video:"media/loop_anim.mp4",poster:"media/loop_anim.jpg",clip:"media/clip_anim.mp4",
-  en:{t:"Animated circuit videos",d:"3Blue1Brown-style animations that build a circuit step by step: Miller effect, current mirrors, differential pairs, CMOS sizing.",cap:"Circuits that build themselves, one element at a time.",l:[["Full 58-second trailer","#content"]]},
-  he:{t:"סרטוני אנימציה של מעגלים",d:"אנימציות בסגנון 3Blue1Brown שבונות מעגל שלב אחר שלב: אפקט מילר, מראת זרם, זוג דיפרנציאלי, רוחבים ב-CMOS.",cap:"מעגלים שנבנים מול העיניים, רכיב אחרי רכיב.",l:[["הטריילר המלא, 58 שניות","#content"]]}},
+  en:{t:"Animated circuit videos",d:"Circuits that build themselves, 3Blue1Brown style.",cap:"Circuits that build themselves, one element at a time.",l:[["Full 58-second trailer","#content"]]},
+  he:{t:"סרטוני אנימציה של מעגלים",d:"מעגלים שנבנים מול העיניים, בסגנון 3Blue1Brown.",cap:"מעגלים שנבנים מול העיניים, רכיב אחרי רכיב.",l:[["הטריילר המלא, 58 שניות","#content"]]}},
  {video:"media/loop_steps.mp4",poster:"media/loop_steps.jpg",clip:"media/clip_steps.mp4",
-  en:{t:"Step-by-step solutions",d:"Real past-exam questions, solved part by part. The exam wording stays visible and each part's solution opens on click, so you try first.",cap:"A real exam question, solved one part at a time.",l:[["Open a solved exam question","demos/solid-state-guide.html#s-b85q3"]]},
-  he:{t:"פתרון צעד אחר צעד",d:"שאלות אמיתיות ממבחני עבר, פתורות סעיף אחר סעיף. לשון המבחן גלויה, והפתרון של כל סעיף נפתח בלחיצה, כדי לנסות קודם לבד.",cap:"שאלת מבחן אמיתית, פתורה סעיף אחר סעיף.",l:[["לשאלת מבחן פתורה","demos/solid-state-guide.html#s-b85q3"]]}},
+  en:{t:"Step-by-step solutions",d:"Real exam questions, solved one part at a time.",cap:"A real exam question, solved one part at a time.",l:[["Open a solved exam question","demos/solid-state-guide.html#s-b85q3"]]},
+  he:{t:"פתרון צעד אחר צעד",d:"שאלות מבחן אמיתיות, פתורות סעיף אחר סעיף.",cap:"שאלת מבחן אמיתית, פתורה סעיף אחר סעיף.",l:[["לשאלת מבחן פתורה","demos/solid-state-guide.html#s-b85q3"]]}},
  {video:"media/loop_guide.mp4",poster:"media/loop_guide.jpg",clip:"media/clip_guide.mp4",
-  en:{t:"A study guide for every course",d:"A tab for every topic: intuition, solved past-exam questions, hover definitions for every symbol, and an interactive lab. Shown here: Solid State Physics.",cap:"One page per course: every topic, formula and past exam.",l:[["Open a full guide","demos/solid-state-guide.html"]]},
-  he:{t:"מדריך לימוד לכל קורס",d:"לשונית לכל נושא: אינטואיציה, שאלות מבחן פתורות, הסבר בריחוף על כל משתנה, ומעבדה אינטראקטיבית. כאן: פיזיקה של מצב מוצק.",cap:"עמוד אחד לכל קורס: כל נושא, נוסחה ומבחן עבר.",l:[["לפתיחת מדריך מלא","demos/solid-state-guide.html"]]}},
+  en:{t:"A study guide for every course",d:"One page per course: every topic, formula and past exam.",cap:"One page per course: every topic, formula and past exam.",l:[["Open a full guide","demos/solid-state-guide.html"]]},
+  he:{t:"מדריך לימוד לכל קורס",d:"עמוד אחד לכל קורס: כל נושא, נוסחה ומבחן עבר.",cap:"עמוד אחד לכל קורס: כל נושא, נוסחה ומבחן עבר.",l:[["לפתיחת מדריך מלא","demos/solid-state-guide.html"]]}},
  {video:"media/loop_labs.mp4",poster:"media/loop_labs.jpg",clip:"media/clip_labs.mp4",
-  en:{t:"Interactive labs",d:"Move a slider and watch a signal pass through every filter, alias, or map to a new plane.",cap:"Move a slider, and every plot is recomputed live.",l:[["Try a lab","#labs"]]},
-  he:{t:"מעבדות אינטראקטיביות",d:"מזיזים מחוון ורואים את האות עובר בכל פילטר, מתקפל, או נשלח למישור חדש.",cap:"מזיזים מחוון, וכל גרף מחושב מחדש בזמן אמת.",l:[["לנסות מעבדה","#labs"]]}}
+  en:{t:"Interactive labs",d:"Move a slider and every plot updates live.",cap:"Move a slider, and every plot is recomputed live.",l:[["Try one in the Playground","#play"]]},
+  he:{t:"מעבדות אינטראקטיביות",d:"מזיזים מחוון וכל גרף מתעדכן בזמן אמת.",cap:"מזיזים מחוון, וכל גרף מחושב מחדש בזמן אמת.",l:[["לנסות במגרש המשחקים","#play"]]}}
 ];
 const T={he:{navStudy:"שיטת הלמידה",navLabs:"מעבדות",navHw:"חומרה",navAbout:"ניסיון",navContent:"תוכן",navContact:"יצירת קשר",sound:"הפעל קול",soundOff:"השתק",
  role:"הנדסת חשמל ופיזיקה יישומית, האוניברסיטה העברית בירושלים",
  lead:"אני הופך חומר הנדסי קשה לדברים שאפשר לראות ולשחק איתם: מעגלים מונפשים, מעבדות אינטראקטיביות ופתרונות צעד אחר צעד. אני גם עוזר מחקר במחשוב קוונטי (מרכזי NV), ומתעניין בתכנון FPGA ובווריפיקציה של חומרה.",
  f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"כלי למידה חיים בעמוד הזה",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
  sTitle:"שיטת למידה שבניתי עם Claude",sLead:"רוב הסטודנטים משתמשים ב-AI כדי לקבל תשובות. אני משתמש בו כדי לבנות את החומר שהייתי רוצה שיהיה בכל קורס, ואז לומד ממנו. כל אחד מהדברים כאן אמיתי ונפתח בלייב.",
- fTag:"עיבוד אותות · להתחיל כאן",fT:"דגימה וקיפול, בזמן אמת",fD:"כל מהנדס לומד שצריך לדגום מהר יותר מפעמיים התדר. כאן רואים מה קורה כשלא.",f1:"<b>לוחצים על Watch it alias.</b> קוסינוס של 300 הרץ נדגם בקצב שהולך ויורד.",f2:"<b>מעל 600 הרץ</b> הדגימות משחזרות את האות האמיתי.",f3:"<b>מתחת ל-600 הרץ</b> הן משחזרות אות איטי ומזויף: זה קיפול (aliasing).",fBtn:"לנסות את המעבדה ↗",moreL:"עוד מעבדות:",moreA:"שרשרת מסננים רב-קצבית ↗",v2l:"לפוסטים שלי בלינקדאין ↗",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
+ fTag:"עיבוד אותות · להתחיל כאן",fT:"דגימה וקיפול, בזמן אמת",fD:"כל מהנדס לומד שצריך לדגום מהר יותר מפעמיים התדר. כאן רואים מה קורה כשלא.",f1:"<b>לוחצים על Watch it alias.</b> קוסינוס של 300 הרץ נדגם בקצב שהולך ויורד.",f2:"<b>מעל 600 הרץ</b> הדגימות משחזרות את האות האמיתי.",f3:"<b>מתחת ל-600 הרץ</b> הן משחזרות אות איטי ומזויף: זה קיפול (aliasing).",fBtn:"לנסות את המעבדה ↗",v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"שלושה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
  lTitle:"מעבדות אינטראקטיביות",lLead:"נוסחה מתיישבת כשאפשר להזיז אותה. כל מעבדה היא עמוד אחד עצמאי: משנים פרמטר וכל הגרפים מחושבים מחדש מהאות עצמו. את זאת אפשר לנסות גם בלי רקע.",
  hwStatus:"בפיתוח",hwLead:"כלי לווריפיקציה של FPGA: בוחרים את סוג בלוק החומרה שבונים, והוא מציף את מקרי הקצה שה-testbench צריך לכסות.",
  hw1:"<b>הליבה:</b> מסד נתונים שממפה סוגי בלוקים (FIFO, ארביטרים, מכונות מצבים, ממשקים) למקרי הקצה ששוברים אותם.",
@@ -362,7 +370,7 @@ const setLang=l=>{
  snd.textContent=reel.muted?(l==='he'?T.he.sound:EN.sound):(l==='he'?T.he.soundOff:EN.soundOff);
  document.getElementById('l-en').setAttribute('aria-pressed',l==='en');document.getElementById('l-he').setAttribute('aria-pressed',l==='he');
  document.title=l==='he'?'גיא ברגר · פורטפוליו':'Guy Berger Portfolio';
- render();drawEc();
+ render();drawEc();syncPlay();
  try{localStorage.setItem('pf-lang',l)}catch(e){}
 };
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
@@ -374,6 +382,14 @@ const openClip=i=>{const c=CARDS[i],x=c[lang];mv.src=c.clip;mv.muted=true;mod.qu
 const closeClip=()=>{mod.classList.remove('on');mv.pause();mv.removeAttribute('src');mv.load();};
 mod.addEventListener('click',e=>{if(e.target===mod||e.target.classList.contains('x')||e.target.closest('.go a'))closeClip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mod.classList.contains('on'))closeClip()});
+const PF=[...document.querySelectorAll('.pframe iframe')];
+const loadPF=f=>{const want=f.dataset.src+'?lang='+lang;if(f.getAttribute('src')!==want)f.setAttribute('src',want)};
+function syncPlay(){PF.forEach(f=>{if(!f.hidden||f.getAttribute('src'))loadPF(f)})}
+document.querySelectorAll('.ptab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===b));
+ PF.forEach(f=>{f.hidden=f.dataset.k!==b.dataset.k;if(!f.hidden)loadPF(f)});}));
+addEventListener('message',e=>{const d=e.data||{};if(!/height$/.test(d.type||'')||!d.height)return;
+ PF.forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.ceil(d.height)+'px'})});
 const REEL_START=7.5;
 const toStart=()=>{if(reel.muted&&reel.currentTime<REEL_START)reel.currentTime=REEL_START};
 reel.addEventListener('loadedmetadata',toStart);if(reel.readyState>=1)toStart();
