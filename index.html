@@ -92,7 +92,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:3
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .vid{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.vid video{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;background:#000}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;align-self:start;background:#000}
 .vid .body{padding:20px;display:flex;flex-direction:column;gap:10px}
 .vid p{color:var(--mute);font-size:15.5px}
 .vid .stat{margin-top:auto;font-weight:700}
