@@ -389,6 +389,7 @@ function curvePath(f,a,b,n){
 
 /* ---------- draw ---------- */
 function draw(now){
+  if(!(W>40&&H>40))return;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.clearRect(0,0,W,H);
   var t=now/1000, r=st.r;

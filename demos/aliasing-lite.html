@@ -121,6 +121,7 @@ $("play").addEventListener("click",function(){st.playing=!st.playing;st.auto=st.
 $("stop").addEventListener("click",function(){st.u=0.85;sl.value=0.85;st.dir=-1;st.playing=true;st.auto=true;ui();});
 
 function draw(dt){
+ if(!(W>40&&H>40))return;
  if(st.auto&&st.playing){st.u+=st.dir*dt*0.075;if(st.u<0.02){st.u=0.02;st.dir=1}if(st.u>0.9){st.u=0.9;st.dir=-1}sl.value=st.u.toFixed(3);readout();}
  st.t+=dt;
  var n=nOf(st.u),fs=n*F0,T=1/fs, ph=st.t*0.35*2*Math.PI; // signal drifts

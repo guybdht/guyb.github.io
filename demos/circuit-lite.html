@@ -143,6 +143,7 @@ function sublab(a,b,x,y,c,sz,al){sz=sz||12;ctx.font="700 "+sz+"px system-ui,sans
  var sx=al==="right"?x-w1-w2:al==="left"?x:x-(w1+w2)/2;ctx.textAlign="left";ctx.fillStyle=c;ctx.font="700 "+sz+"px system-ui,sans-serif";ctx.fillText(a,sx,y);ctx.font="700 "+Math.round(sz*.72)+"px system-ui,sans-serif";ctx.fillText(b,sx+w1+1,y+sz*.3)}
 
 function draw(dt,t){
+ if(!(W>40&&H>40))return;
  var sp_=st.slow?0.35:1;
  if(st.clock){st.ct+=dt*sp_;st.vin=clk(st.ct);sl.value=st.vin.toFixed(3);}
  var a=sP(st.vin),b=sN(st.vin),G=7*sp_;
