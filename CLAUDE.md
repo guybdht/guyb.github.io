@@ -20,7 +20,10 @@ Guy Berger, B.Sc. student in Electrical Engineering & Applied Physics at HUJI, l
 hero → Playground (3 live toys: semiconductor exam solution, aliasing, CMOS inverter) → Hardware & verification → Education & experience (military service last) → How I learn, and share it → contact.
 
 ## Design
-Current theme (optional, new design plans welcome): dark, bg `#0c0912`, panel `#16111f`, lines `#2a2236`, text `#f4f0f7`, muted `#a69cb3`, gradient `#ff5fa2 → #ff8a3d → #ffd166`. Font Heebo. Must work well on a phone.
+- Current theme: dark, bg `#0c0912`, panel `#16111f`, lines `#2a2236`, text `#f4f0f7`, muted `#a69cb3`, gradient `#ff5fa2 → #ff8a3d → #ffd166`, font Heebo. The toys in `demos/` share these colors.
+- The theme is not fixed: Guy wants new design ideas. Propose them with screenshots before changing the look.
+- A full-screen Three.js scroll concept (camera moves through scenes on scroll) is being prototyped separately as an artifact. It is not on the site; don't merge it in without Guy's go-ahead.
+- Must work well on a phone.
 
 ## How to work
 1. Make the change on a branch.
@@ -33,5 +36,5 @@ The footer's "Last updated" comes from the server's `Last-Modified` header autom
 
 ## Recent changes
 Newest first, one line each: `YYYY-MM-DD · what changed`.
-- 2026-12-15 · Added this CLAUDE.md.
+- 2026-12-15 · Added this CLAUDE.md. Started a Three.js scroll-site prototype (separate artifact, not live).
 - Earlier · Footer "Last updated" (Israel time); removed "Built with Claude"; LinkedIn videos keep full 4:5 frame; one video with sound at a time; swipeable mobile cards; Playground with 3 live toys; section reorder; CV download, hardware & experience sections; Open Graph preview.
