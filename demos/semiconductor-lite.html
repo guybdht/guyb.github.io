@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semiconductor Devices · Interactive exam solution</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <style>
 :root{
   --bg:#0c0912;--panel:#16111f;--line:#2a2236;--text:#f4f0f7;--muted:#a69cb3;
@@ -565,7 +565,7 @@ resize(); reset();
 requestAnimationFrame(function(n){last=n;frame(n);});
 // KaTeX (optional): re-render formula when it arrives
 var ks=document.createElement("script");
-ks.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"; ks.crossOrigin="anonymous"; ks.async=true;
+ks.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"; ks.integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"; ks.crossOrigin="anonymous"; ks.async=true;
 ks.onload=function(){renderFormula(st.step);postHeight();};
 document.head.appendChild(ks);
 window.addEventListener("load",postHeight);
