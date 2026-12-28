@@ -10,6 +10,7 @@ Guy Berger, B.Sc. student in Electrical Engineering & Applied Physics at HUJI, l
 - `demos/` holds the toys and study guides. The 3 Playground toys (`semiconductor-lite`, `aliasing-lite`, `circuit-lite`) load in iframes with `?lang=en|he` and post their height back to the page.
 - `media/` holds videos and posters. Videos are **4:5, never crop them**.
 - `cv/` holds the CV PDF.
+- `journey/` is the full-screen Three.js scroll portfolio, opened by the "Take the journey" video preview in the hero (`media/journey.mp4`, recorded from the journey itself; re-record it if the journey changes). It reuses `media/`, `demos/` and `cv/`, and shares the saved language (`pf-lang`) with the main page.
 
 ## Bilingual (EN / עב)
 - Opens in English; the EN/עב toggle switches `lang` and `dir=rtl`.
@@ -22,7 +23,6 @@ hero → Playground (3 live toys: semiconductor exam solution, aliasing, CMOS in
 ## Design
 - Current theme: dark, bg `#0c0912`, panel `#16111f`, lines `#2a2236`, text `#f4f0f7`, muted `#a69cb3`, gradient `#ff5fa2 → #ff8a3d → #ffd166`, font Heebo. The toys in `demos/` share these colors.
 - The theme is not fixed: Guy wants new design ideas. Propose them with screenshots before changing the look.
-- A full-screen Three.js scroll concept (camera moves through scenes on scroll) is being prototyped separately as an artifact. It is not on the site; don't merge it in without Guy's go-ahead.
 - Must work well on a phone.
 
 ## How to work
@@ -36,5 +36,6 @@ The footer's "Last updated" comes from the server's `Last-Modified` header autom
 
 ## Recent changes
 Newest first, one line each: `YYYY-MM-DD · what changed`.
+- 2026-12-28 · "Take the journey" video preview in the hero opens the 3D scroll portfolio, now hosted in `journey/`.
 - 2026-12-15 · Added this CLAUDE.md. Started a Three.js scroll-site prototype (separate artifact, not live).
 - Earlier · Footer "Last updated" (Israel time); removed "Built with Claude"; LinkedIn videos keep full 4:5 frame; one video with sound at a time; swipeable mobile cards; Playground with 3 live toys; section reorder; CV download, hardware & experience sections; Open Graph preview.

@@ -66,6 +66,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:3
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
 .btn.main{background:var(--grad);color:#1a0b14;border:0}
 .btn:hover{border-color:var(--p)}
+.trip{position:relative;display:block;margin-top:22px;aspect-ratio:2.4;border-radius:20px;overflow:hidden;background:#050505;text-decoration:none;color:#fff;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(255,95,162,.6);transition:transform .35s,box-shadow .35s}
+.trip video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.trip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,4,10,.88),rgba(6,4,10,.3) 45%,transparent 70%)}
+.tcap{position:absolute;z-index:1;inset-inline:18px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.tcap small{display:block;font-size:14px;line-height:1.35;color:#e6deee}
+.tcap b{display:block;font-size:clamp(25px,2.6vw,34px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.tcap i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#1a0b14;font:700 22px/1 Heebo,sans-serif}
+[dir=rtl] .tcap i.arrow{display:grid}
+.trip:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--o),0 30px 70px -20px rgba(255,95,162,.8)}
+.trip:hover video{transform:scale(1.04)}
+.trip+.cta{margin-top:20px}
+.fly{position:fixed;z-index:300;margin:0;overflow:hidden;background:#050505;border-radius:20px;transition:all .6s cubic-bezier(.7,0,.2,1)}
+.fly video{width:100%;height:100%;object-fit:cover}
+.fly.full{border-radius:0}
+@media(max-width:600px){.trip{aspect-ratio:16/10}}
 .head{display:grid;gap:12px;margin-bottom:34px}
 .alt{background:var(--panel);border-block:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -189,16 +204,20 @@ footer h2{font-size:clamp(34px,5vw,60px)}
     <h1 class="name"><span class="g">Guy Berger</span></h1>
     <p class="seek"><i></i><span data-t="seek">Looking for a student role in hardware, FPGA or verification</span></p>
     <p class="role" data-t="role">Electrical Engineering &amp; Applied Physics, The Hebrew University of Jerusalem</p>
+    <a class="trip" href="journey/">
+      <video src="media/journey.mp4" poster="media/journey.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <span class="tcap"><span><small data-t="tripS">My work as a 3D flight, from sand to silicon</small><b data-t="trip">Take the journey</b></span><i class="arrow" aria-hidden="true">→</i></span>
+    </a>
+    <div class="cta">
+      <a class="btn main" href="#play" data-t="cta1">See the work</a>
+      <a class="btn" href="cv/Guy_Berger_CV.pdf" target="_blank" rel="noopener" data-t="cvBtn">Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/guy-berger-2b6832226" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+    </div>
     <p class="lead" data-t="lead">I turn hard engineering material into things you can see and play with: animated circuits, interactive labs and step-by-step solutions. I'm also a research assistant in quantum computing (NV centers), and I'm drawn to FPGA design and hardware verification.</p>
     <div class="figs">
       <div><b class="g">2×</b><span data-t="f1">Dean's List</span></div>
       <div><b class="g">300+</b><span data-t="f2">days of reserve duty during the degree</span></div>
       <div><b class="g">3</b><span data-t="f3">live demos you can play with</span></div>
-    </div>
-    <div class="cta">
-      <a class="btn main" href="#play" data-t="cta1">See the work</a>
-      <a class="btn" href="cv/Guy_Berger_CV.pdf" target="_blank" rel="noopener" data-t="cvBtn">Download CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/guy-berger-2b6832226" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
     </div>
   </div>
 </div></header>
@@ -346,7 +365,7 @@ const CARDS=[
 const T={he:{navStudy:"איך אני לומד",navLabs:"מעבדות",navHw:"חומרה",navAbout:"ניסיון",navContent:"תוכן",navContact:"יצירת קשר",sound:"הפעל קול",soundOff:"השתק",
  role:"הנדסת חשמל ופיזיקה יישומית, האוניברסיטה העברית בירושלים",
  lead:"אני הופך חומר הנדסי קשה לדברים שאפשר לראות ולשחק איתם: מעגלים מונפשים, מעבדות אינטראקטיביות ופתרונות צעד אחר צעד. אני גם עוזר מחקר במחשוב קוונטי (מרכזי NV), ומתעניין בתכנון FPGA ובווריפיקציה של חומרה.",
- f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"דמואים חיים שאפשר לשחק איתם",seek:"מחפש משרת סטודנט בחומרה, FPGA או וריפיקציה",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
+ f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"דמואים חיים שאפשר לשחק איתם",seek:"מחפש משרת סטודנט בחומרה, FPGA או וריפיקציה",trip:"צאו למסע",tripS:"העבודות שלי בטיסה תלת-ממדית, מחול לסיליקון",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
  sTitle:"איך אני לומד, ומשתף את זה",sLead:"רוב הסטודנטים משתמשים ב-AI כדי לקבל תשובות. אני משתמש ב-Claude כדי לבנות את החומר שהייתי רוצה שיהיה בכל קורס, לומד ממנו, ומשתף את השיטה בלינקדאין.",
  v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"שלושה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",swipe:"← החליקו הצידה לעוד",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
  lTitle:"מעבדות אינטראקטיביות",lLead:"נוסחה מתיישבת כשאפשר להזיז אותה. כל מעבדה היא עמוד אחד עצמאי: משנים פרמטר וכל הגרפים מחושבים מחדש מהאות עצמו. את זאת אפשר לנסות גם בלי רקע.",
@@ -442,6 +461,17 @@ const drawEc=()=>{
  s.innerHTML=o;
 };
 const ro=new ResizeObserver(drawEc);ro.observe(s);
+/* journey preview: plays while on screen, grows to full screen on click */
+const trip=document.querySelector('.trip'),tv=trip.querySelector('video'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm)new IntersectionObserver(([e])=>{e.isIntersecting?tv.play().catch(()=>{}):tv.pause()}).observe(trip);
+trip.addEventListener('click',e=>{if(calm||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+ const b=trip.getBoundingClientRect(),f=document.createElement('div'),v=tv.cloneNode();f.className='fly';
+ f.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;
+ v.muted=true;v.addEventListener('loadedmetadata',()=>{v.currentTime=tv.currentTime});f.append(v);document.body.append(f);v.play().catch(()=>{});
+ f.getBoundingClientRect();f.classList.add('full');Object.assign(f.style,{left:0,top:0,width:'100vw',height:'100vh'});
+ setTimeout(()=>{location.href=trip.href},620)});
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.fly').forEach(f=>f.remove());
+ let l=null;try{l=localStorage.getItem('pf-lang')}catch(x){}if(e.persisted&&l&&l!==lang)setLang(l)});
 let saved='en';try{saved=localStorage.getItem('pf-lang')||'en'}catch(e){}
 setLang(saved==='he'?'he':'en');
 }
