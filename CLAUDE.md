@@ -37,7 +37,7 @@ The footer's "Last updated" comes from the server's `Last-Modified` header autom
 
 ## Recent changes
 Newest first, one line each: `YYYY-MM-DD · what changed`.
-- 2026-12-31 · Playground: 4th tab, the AI explainer-film generator, with a real film that plays full screen from `film/`.
+- 2026-12-31 · Playground: 4th tab, the AI explainer-film generator, with a real film that plays full screen from `film/`. The CV PDF now lists it too (hardware version).
 - 2026-12-28 · Journey: NV-center project hidden for now (`off:1` in `PROJ`; delete the flag to bring it back, then re-record the preview).
 - 2026-12-28 · "Take the journey" video preview in the hero opens the 3D scroll portfolio, now hosted in `journey/`.
 - 2026-12-15 · Added this CLAUDE.md. Started a Three.js scroll-site prototype (separate artifact, not live).
