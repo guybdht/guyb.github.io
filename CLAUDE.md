@@ -9,7 +9,7 @@ Guy Berger, B.Sc. student in Electrical Engineering & Applied Physics at HUJI, l
 - `index.html` is the whole site (HTML, CSS, JS in one file).
 - `demos/` holds the toys and study guides. The 4 Playground toys (`semiconductor-lite`, `aliasing-lite`, `circuit-lite`, `film-lite`) load in iframes with `?lang=en|he` and post their height back to the page.
 - `media/` holds videos and posters. Videos are **4:5, never crop them**.
-- `film/` plays one film made by the explainer-film generator, full screen: `index.html` is the page, `player.html` the generator's player (a copy, with a few texts changed for this site), `battery.json` the film. Opened from the Playground's film tab, whose preview is `media/film_battery.mp4`. The generator itself can't run here: it needs an AI account.
+- `film/` plays one film made by the explainer-film generator, full screen: `index.html` is the page, `player.html` the generator's player (a copy, with a few texts changed for this site), `battery.json` the film, `narration.js` + `voice/said/` its English narration (the recording is matched by the film's exact sentences, so changing a sentence silences its part). Opened from the Playground's film tab, whose preview is `media/film_battery.mp4`. The generator itself can't run here: it needs an AI account.
 - `cv/` holds the CV PDF.
 - `journey/` is the full-screen Three.js scroll portfolio, opened by the "Take the journey" video preview in the hero (`media/journey.mp4`, recorded from the journey itself; re-record it if the journey changes). It reuses `media/`, `demos/` and `cv/`, and shares the saved language (`pf-lang`) with the main page.
 
@@ -37,7 +37,7 @@ The footer's "Last updated" comes from the server's `Last-Modified` header autom
 
 ## Recent changes
 Newest first, one line each: `YYYY-MM-DD · what changed`.
-- 2026-12-31 · Playground: 4th tab, the AI explainer-film generator, with a real film that plays full screen from `film/`. The CV PDF now lists it too (hardware version).
+- 2026-12-31 · Playground: 4th tab, the AI explainer-film generator, with a real film that plays full screen from `film/`, with narration. The CV PDF now lists it too (hardware version).
 - 2026-12-28 · Journey: NV-center project hidden for now (`off:1` in `PROJ`; delete the flag to bring it back, then re-record the preview).
 - 2026-12-28 · "Take the journey" video preview in the hero opens the 3D scroll portfolio, now hosted in `journey/`.
 - 2026-12-15 · Added this CLAUDE.md. Started a Three.js scroll-site prototype (separate artifact, not live).
