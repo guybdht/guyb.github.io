@@ -10,7 +10,9 @@ html,body{margin:0;height:100%;background:#0c0912;color:#f4f0f7;font:16px/1.5 He
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
 iframe.on{opacity:1}
 .pill{position:fixed;z-index:2;top:max(14px,env(safe-area-inset-top));display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(12,9,18,.78);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 15px Heebo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-#back{inset-inline-start:16px}#lang{inset-inline-end:16px}
+#back{inset-inline-start:16px}#side{position:fixed;z-index:2;top:max(14px,env(safe-area-inset-top));inset-inline-end:16px;display:flex;gap:8px}#side .pill{position:static}
+#snd{width:46px;padding:0;justify-content:center}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#snd .off,#snd.mute .on{display:none}#snd.mute .off{display:inline}
+#start{position:fixed;inset:0;z-index:3;border:0;background:rgba(12,9,18,.6);display:grid;place-items:center;cursor:pointer;width:100%}#start b{padding:16px 28px;border-radius:999px;background:linear-gradient(90deg,#ff5fa2,#ff8a3d 55%,#ffd166);color:#1a0b14;font:900 20px Heebo,system-ui,sans-serif}[hidden]{display:none!important}
 .pill:focus-visible{outline:2px solid #ffd166;outline-offset:3px}
 #msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#a69cb3;font-size:18px}
 </style>
@@ -19,22 +21,44 @@ iframe.on{opacity:1}
 <p id="msg" role="status"></p>
 <iframe id="f" title="Explainer film" allow="autoplay"></iframe>
 <a class="pill" id="back" href="../#play"></a>
-<button class="pill" id="lang" type="button"></button>
+<div id="side"><button class="pill" id="snd" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="pill" id="lang" type="button"></button></div>
+<button id="start" type="button" hidden><b></b></button>
+<script src="narration.js"></script>
 <script>
-/* Plays one film made by the explainer-film generator. player.html is the generator's own player; battery.json is a film it made. */
-const T={en:{back:'← Portfolio',other:'עברית',wait:'Loading the film…',bad:'This browser can’t show 3D graphics, so the film can’t play here.'},
- he:{back:'→ לפורטפוליו',other:'English',wait:'הסרט נטען…',bad:'הדפדפן הזה לא מציג גרפיקה תלת-ממדית, ולכן הסרט לא יכול לרוץ כאן.'}};
+/* Plays one film made by the explainer-film generator. player.html is the generator's own player; battery.json is a film it made; narration.js reads it aloud (in English, also with Hebrew text). */
+const T={en:{back:'← Portfolio',other:'עברית',wait:'Loading the film…',start:'▶ Play with sound',mute:'Turn the voice off',unmute:'Turn the voice on',bad:'This browser can’t show 3D graphics, so the film can’t play here.'},
+ he:{back:'→ לפורטפוליו',other:'English',wait:'הסרט נטען…',start:'▶ הפעלה עם קול (באנגלית)',mute:'השתקת הקריינות',unmute:'הפעלת הקריינות (באנגלית)',bad:'הדפדפן הזה לא מציג גרפיקה תלת-ממדית, ולכן הסרט לא יכול לרוץ כאן.'}};
 const $=i=>document.getElementById(i),f=$('f'),q=new URLSearchParams(location.search).get('lang');
 let lang=q==='he'?'he':'en',state='wait',film=null;
 if(!q)try{lang=localStorage.getItem('pf-lang')==='he'?'he':'en'}catch(e){}
+/* the voice: the player asks for lines ('read'), natural speaks them and tells the player where it is ('heard') */
+let voice=self.natural?.can()||false,run=0,late=0,first=true,tick=0;
+const tell=()=>send({type:'voice',on:voice,wake:voice,name:'Heart',rate:1,top:2}),heard=(n,what,x)=>send({type:'heard',run:n,what,...x});
+const hush=()=>{run=0;if(natural.active())natural.stop().catch(()=>{})};
+const at=id=>{const[a,b]=String(id).split(':').map(Number);return a===run&&run?{i:b}:null};
+const ended=n=>{if(n===run&&!natural.active()&&!late)heard(n,'done')};
+/* the browser wants a tap before it plays sound: the film waits for it at its first picture */
+const failed=n=>e=>{if(n!==run||!n)return;run=0;const why=e?.reason||e?.code;if(why==='replaced'||why==='stopped')return;
+ if(why==='no_gesture'&&first){send({type:'stop'});$('start').hidden=false;$('start').focus();return}
+ voice=false;tell();heard(n,'dead');show()};
+if(self.natural){natural.onLine(e=>{const q=at(e.id);if(q)heard(run,'line',{sec:e.sec,...q})});
+ natural.onPosition(e=>{const now=Date.now(),q=at(e.id);if(!e.ms||now-tick<90||!q)return;tick=now;first=false;heard(run,'tick',q)});
+ natural.onWait(()=>{if(run)heard(run,'soon')})}
+const spoken=m=>{const lines=(m.lines||[]).map(x=>({text:x.text,id:m.run+':'+x.i,gapBeforeMs:x.gap,len:x.len})),o={who:'Heart',rate:1,all:m.all};
+ if(m.type==='read'){if(!voice)return heard(m.run,'dead');run=m.run;const n=run;natural.speak(lines,o).then(()=>ended(n),failed(n))}
+ if(m.type==='more'&&m.run===run){late++;const n=run;natural.add(lines,o).then(()=>{late--;ended(n)},e=>{late--;failed(n)(e)})}
+ if(m.type==='fast')natural.boost(m.by||1);if(m.type==='hold')natural.pause();if(m.type==='goon')natural.resume();if(m.type==='hush')hush()};
 const send=m=>f.contentWindow.postMessage({film:1,...m},'*');
-const show=()=>{const t=T[lang],d=document.documentElement;d.lang=lang;d.dir=lang==='he'?'rtl':'ltr';$('back').textContent=t.back;$('lang').textContent=t.other;$('msg').textContent=state==='on'?'':t[state];if(film)document.title=film.title[lang]};
+const show=()=>{const t=T[lang],d=document.documentElement;d.lang=lang;d.dir=lang==='he'?'rtl':'ltr';$('back').textContent=t.back;$('lang').textContent=t.other;$('msg').textContent=state==='on'?'':t[state];if(film)document.title=film.title[lang];$('start').firstChild.textContent=t.start;const s=$('snd'),n=voice?t.mute:t.unmute;s.classList.toggle('mute',!voice);s.title=n;s.setAttribute('aria-label',n)};
 const fail=()=>{state='bad';show()};
 $('lang').addEventListener('click',()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('pf-lang',lang)}catch(e){}show();if(state==='on')send({type:'lang',lang})});
+$('snd').addEventListener('click',()=>{voice=!voice;if(voice)natural.wake();else hush();tell();show();f.focus()});
+$('start').addEventListener('click',()=>{$('start').hidden=true;natural.wake();first=false;tell();send({type:'play'});f.focus()});
 addEventListener('message',async e=>{const m=e.data;if(e.source!==f.contentWindow||!m||!m.film)return;
  if(m.type==='ready'){if(!m.webgl)return fail();try{film=await fetch('battery.json').then(r=>r.json());show();send({type:'check',code:film.code,sources:film.sources,lang})}catch(x){fail()}}
- if(m.type==='checked'){if(m.failed)return fail();state='on';show();send({type:'lang',lang});send({type:'play'});f.classList.add('on');f.focus()}
- if(m.type==='crash')fail()});
+ if(m.type==='checked'){if(m.failed)return fail();state='on';show();send({type:'lang',lang});$('snd').hidden=!self.natural?.can();tell();send({type:'play'});f.classList.add('on');f.focus()}
+ if(self.natural)spoken(m);
+ if(m.type==='crash'){hush();fail()}});
 show();f.src='player.html';
 </script>
 </body>
