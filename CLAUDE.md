@@ -7,8 +7,9 @@ Guy Berger, B.Sc. student in Electrical Engineering & Applied Physics at HUJI, l
 
 ## Repo map
 - `index.html` is the whole site (HTML, CSS, JS in one file).
-- `demos/` holds the toys and study guides. The 3 Playground toys (`semiconductor-lite`, `aliasing-lite`, `circuit-lite`) load in iframes with `?lang=en|he` and post their height back to the page.
+- `demos/` holds the toys and study guides. The 4 Playground toys (`semiconductor-lite`, `aliasing-lite`, `circuit-lite`, `film-lite`) load in iframes with `?lang=en|he` and post their height back to the page.
 - `media/` holds videos and posters. Videos are **4:5, never crop them**.
+- `film/` plays one film made by the explainer-film generator, full screen: `index.html` is the page, `player.html` the generator's player (a copy, with a few texts changed for this site), `battery.json` the film. Opened from the Playground's film tab, whose preview is `media/film_battery.mp4`. The generator itself can't run here: it needs an AI account.
 - `cv/` holds the CV PDF.
 - `journey/` is the full-screen Three.js scroll portfolio, opened by the "Take the journey" video preview in the hero (`media/journey.mp4`, recorded from the journey itself; re-record it if the journey changes). It reuses `media/`, `demos/` and `cv/`, and shares the saved language (`pf-lang`) with the main page.
 
@@ -18,7 +19,7 @@ Guy Berger, B.Sc. student in Electrical Engineering & Applied Physics at HUJI, l
 - **Every new text needs a Hebrew translation.** Check RTL layout (arrows, padding, math stays LTR).
 
 ## Section order
-hero → Playground (3 live toys: semiconductor exam solution, aliasing, CMOS inverter) → Hardware & verification → Education & experience (military service last) → How I learn, and share it → contact.
+hero → Playground (4 live toys: semiconductor exam solution, aliasing, CMOS inverter, explainer film) → Hardware & verification → Education & experience (military service last) → How I learn, and share it → contact.
 
 ## Design
 - Current theme: dark, bg `#0c0912`, panel `#16111f`, lines `#2a2236`, text `#f4f0f7`, muted `#a69cb3`, gradient `#ff5fa2 → #ff8a3d → #ffd166`, font Heebo. The toys in `demos/` share these colors.
@@ -36,6 +37,7 @@ The footer's "Last updated" comes from the server's `Last-Modified` header autom
 
 ## Recent changes
 Newest first, one line each: `YYYY-MM-DD · what changed`.
+- 2026-12-31 · Playground: 4th tab, the AI explainer-film generator, with a real film that plays full screen from `film/`.
 - 2026-12-28 · Journey: NV-center project hidden for now (`off:1` in `PROJ`; delete the flag to bring it back, then re-record the preview).
 - 2026-12-28 · "Take the journey" video preview in the hero opens the 3D scroll portfolio, now hosted in `journey/`.
 - 2026-12-15 · Added this CLAUDE.md. Started a Three.js scroll-site prototype (separate artifact, not live).

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Any question, as a 3D film</title>
+<style>
+:root{--bg:#0c0912;--panel:#16111f;--line:#2a2236;--text:#f4f0f7;--muted:#a69cb3;--pink:#ff5fa2;--orange:#ff8a3d;--yellow:#ffd166;--grad:linear-gradient(90deg,#ff5fa2,#ff8a3d 55%,#ffd166)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Heebo","Rubik",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px 18px}
+.tag{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}.tag i{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px var(--pink);flex:none}
+h1{font-size:clamp(21px,4.8vw,32px);line-height:1.15;margin:12px 0 6px;font-weight:800}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.stage{position:relative;display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;color:#fff;text-decoration:none}
+.stage video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:14px 24px;border-radius:999px;background:var(--grad);color:#1a0f1c;font-weight:800;font-size:clamp(16px,2.4vw,20px);box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s}
+.stage:hover .play{transform:scale(1.05)}
+.stage:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:13.5px;color:var(--muted)}
+li b{display:block;color:var(--yellow);font-size:14.5px;margin-bottom:2px}
+@media(max-width:620px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag"><i></i><span id="tag"></span></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <a class="stage" id="go" target="_top"><video id="v" muted loop playsinline preload="metadata" poster="../media/film_battery.jpg" src="../media/film_battery.mp4" aria-hidden="true" tabindex="-1"></video><span class="play" id="play"></span></a>
+  <ol id="steps"></ol>
+</div>
+<script>
+(function(){
+var S={en:{tag:"AI explainer-film generator",title:"Ask a question, <span>get a 3D film</span>",sub:"I built a web app that turns a question into a short animated film. This one answers: why do batteries wear out?",play:"▶ Play the film",
+ steps:[["1. Asks","If the question can mean two things, it asks which"],["2. Researches","Looks up facts on the web when needed, and plans the film"],["3. Builds","Writes the 3D scenes one by one"],["4. Checks","Reviews the facts and the picture, and fixes them"]]},
+he:{tag:"מחולל סרטי הסבר ב-AI",title:"שואלים שאלה, <span>מקבלים סרט תלת-ממד</span>",sub:"בניתי אפליקציית ווב שהופכת שאלה לסרט אנימציה קצר. הסרט הזה עונה על: למה סוללות נחלשות עם הזמן?",play:"▶ לצפייה בסרט",
+ steps:[["1. שואל","אם לשאלה יש שתי משמעויות, הוא שואל לאיזו התכוונתם"],["2. חוקר","מחפש עובדות ברשת כשצריך, ומתכנן את הסרט"],["3. בונה","כותב את הסצנות התלת-ממדיות אחת אחרי השנייה"],["4. בודק","עובר על העובדות ועל התמונה, ומתקן"]]}};
+var L=(new URLSearchParams(location.search).get("lang")||"").indexOf("he")===0?"he":"en",s=S[L],$=function(i){return document.getElementById(i)};
+document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
+$("tag").textContent=s.tag;$("title").innerHTML=s.title;$("sub").textContent=s.sub;$("play").textContent=s.play;$("go").href="../film/?lang="+L;$("go").setAttribute("aria-label",s.play.slice(2));
+$("steps").innerHTML=s.steps.map(function(x){return "<li><b>"+x[0]+"</b>"+x[1]+"</li>"}).join("");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("v").play().catch(function(){});
+function post(){try{if(parent!==window)parent.postMessage({type:"lite:height",id:"film",height:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")}catch(e){}}
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+})();
+</script>
+</body>
+</html>

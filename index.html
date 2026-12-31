@@ -217,7 +217,7 @@ footer h2{font-size:clamp(34px,5vw,60px)}
     <div class="figs">
       <div><b class="g">2×</b><span data-t="f1">Dean's List</span></div>
       <div><b class="g">300+</b><span data-t="f2">days of reserve duty during the degree</span></div>
-      <div><b class="g">3</b><span data-t="f3">live demos you can play with</span></div>
+      <div><b class="g">4</b><span data-t="f3">live demos you can play with</span></div>
     </div>
   </div>
 </div></header>
@@ -225,17 +225,19 @@ footer h2{font-size:clamp(34px,5vw,60px)}
 <section class="band" id="play"><div class="wrap">
   <div class="head">
     <h2 data-t="pTitle">Playground</h2>
-    <p class="lead" data-t="pLead">Three things I built, each understandable in 30 seconds. Everything runs live in your browser: press a button, drag a slider.</p>
+    <p class="lead" data-t="pLead">Four things I built, each understandable in 30 seconds. Everything runs live in your browser: press a button, drag a slider, play a film.</p>
   </div>
   <div class="ptabs" role="tablist">
     <button type="button" class="ptab on" data-k="semi" role="tab"><span class="pn">01</span><span data-t="pt1">Semiconductor exam, solved live</span></button>
     <button type="button" class="ptab" data-k="alias" role="tab"><span class="pn">02</span><span data-t="pt2">When signals lie</span></button>
     <button type="button" class="ptab" data-k="cmos" role="tab"><span class="pn">03</span><span data-t="pt3">The switch inside every chip</span></button>
+    <button type="button" class="ptab" data-k="film" role="tab"><span class="pn">04</span><span data-t="pt4">Any question, as a 3D film</span></button>
   </div>
   <div class="pframe">
     <iframe data-k="semi" data-src="demos/semiconductor-lite.html" title="Semiconductor exam question, interactive solution" loading="lazy"></iframe>
     <iframe data-k="alias" data-src="demos/aliasing-lite.html" title="Sampling and aliasing toy" loading="lazy" hidden></iframe>
     <iframe data-k="cmos" data-src="demos/circuit-lite.html" title="CMOS inverter, live" loading="lazy" hidden></iframe>
+    <iframe data-k="film" data-src="demos/film-lite.html" title="AI explainer-film generator" loading="lazy" hidden></iframe>
   </div>
   <p class="more"><span data-t="moreL">Want the full depth? Complete study guides and labs (Hebrew):</span><a href="demos/solid-state-guide.html" target="_blank" rel="noopener" data-t="moreA1">Solid-state guide ↗</a><a href="demos/sampling-lab.html" target="_blank" rel="noopener" data-t="moreA2">Sampling lab ↗</a><a href="demos/multirate-lab.html" target="_blank" rel="noopener" data-t="moreA">Multirate lab ↗</a></p>
 </div></section>
@@ -367,7 +369,7 @@ const T={he:{navStudy:"איך אני לומד",navLabs:"מעבדות",navHw:"ח�
  lead:"אני הופך חומר הנדסי קשה לדברים שאפשר לראות ולשחק איתם: מעגלים מונפשים, מעבדות אינטראקטיביות ופתרונות צעד אחר צעד. אני גם עוזר מחקר במחשוב קוונטי (מרכזי NV), ומתעניין בתכנון FPGA ובווריפיקציה של חומרה.",
  f1:"מצטיין דיקן",f2:"ימי מילואים במהלך התואר",f3:"דמואים חיים שאפשר לשחק איתם",seek:"מחפש משרת סטודנט בחומרה, FPGA או וריפיקציה",trip:"צאו למסע",tripS:"העבודות שלי בטיסה תלת-ממדית, מחול לסיליקון",cta1:"לעבודות",cvBtn:"להורדת קורות חיים",cvBtn2:"להורדת קורות חיים",
  sTitle:"איך אני לומד, ומשתף את זה",sLead:"רוב הסטודנטים משתמשים ב-AI כדי לקבל תשובות. אני משתמש ב-Claude כדי לבנות את החומר שהייתי רוצה שיהיה בכל קורס, לומד ממנו, ומשתף את השיטה בלינקדאין.",
- v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"שלושה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",swipe:"← החליקו הצידה לעוד",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
+ v2l:"לפוסטים שלי בלינקדאין ↗",navPlay:"מגרש משחקים",pTitle:"מגרש משחקים",pLead:"ארבעה דברים שבניתי, כל אחד מובן תוך 30 שניות. הכל רץ בזמן אמת בדפדפן: לוחצים על כפתור, מזיזים מחוון, מפעילים סרט.",pt1:"שאלת מבחן במוליכים למחצה, פתורה בלייב",pt2:"כשאותות משקרים",pt3:"המתג שנמצא בכל שבב",pt4:"כל שאלה, כסרט תלת-ממד",moreL:"רוצים את כל העומק? מדריכים ומעבדות מלאים (בעברית):",moreA1:"מדריך מצב מוצק ↗",moreA2:"מעבדת דגימה ↗",moreA:"מעבדה רב-קצבית ↗",swipe:"← החליקו הצידה לעוד",heNote:"חומרי הלימוד עצמם בעברית, ונכתבו לקורסים שלי באוניברסיטה העברית.",
  lTitle:"מעבדות אינטראקטיביות",lLead:"נוסחה מתיישבת כשאפשר להזיז אותה. כל מעבדה היא עמוד אחד עצמאי: משנים פרמטר וכל הגרפים מחושבים מחדש מהאות עצמו. את זאת אפשר לנסות גם בלי רקע.",
  hwStatus:"בפיתוח",hwLead:"כלי לווריפיקציה של FPGA: בוחרים את סוג בלוק החומרה שבונים, והוא מציף את מקרי הקצה שה-testbench צריך לכסות.",
  hw1:"<b>הליבה:</b> מסד נתונים שממפה סוגי בלוקים (FIFO, ארביטרים, מכונות מצבים, ממשקים) למקרי הקצה ששוברים אותם.",
