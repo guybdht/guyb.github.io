@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why do batteries wear out? · Explainer film</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0c0912;color:#f4f0f7;font:16px/1.5 Heebo,system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+iframe.on{opacity:1}
+.pill{position:fixed;z-index:2;top:max(14px,env(safe-area-inset-top));display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(12,9,18,.78);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 15px Heebo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#back{inset-inline-start:16px}#lang{inset-inline-end:16px}
+.pill:focus-visible{outline:2px solid #ffd166;outline-offset:3px}
+#msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#a69cb3;font-size:18px}
+</style>
+</head>
+<body>
+<p id="msg" role="status"></p>
+<iframe id="f" title="Explainer film" allow="autoplay"></iframe>
+<a class="pill" id="back" href="../#play"></a>
+<button class="pill" id="lang" type="button"></button>
+<script>
+/* Plays one film made by the explainer-film generator. player.html is the generator's own player; battery.json is a film it made. */
+const T={en:{back:'← Portfolio',other:'עברית',wait:'Loading the film…',bad:'This browser can’t show 3D graphics, so the film can’t play here.'},
+ he:{back:'→ לפורטפוליו',other:'English',wait:'הסרט נטען…',bad:'הדפדפן הזה לא מציג גרפיקה תלת-ממדית, ולכן הסרט לא יכול לרוץ כאן.'}};
+const $=i=>document.getElementById(i),f=$('f'),q=new URLSearchParams(location.search).get('lang');
+let lang=q==='he'?'he':'en',state='wait',film=null;
+if(!q)try{lang=localStorage.getItem('pf-lang')==='he'?'he':'en'}catch(e){}
+const send=m=>f.contentWindow.postMessage({film:1,...m},'*');
+const show=()=>{const t=T[lang],d=document.documentElement;d.lang=lang;d.dir=lang==='he'?'rtl':'ltr';$('back').textContent=t.back;$('lang').textContent=t.other;$('msg').textContent=state==='on'?'':t[state];if(film)document.title=film.title[lang]};
+const fail=()=>{state='bad';show()};
+$('lang').addEventListener('click',()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('pf-lang',lang)}catch(e){}show();if(state==='on')send({type:'lang',lang})});
+addEventListener('message',async e=>{const m=e.data;if(e.source!==f.contentWindow||!m||!m.film)return;
+ if(m.type==='ready'){if(!m.webgl)return fail();try{film=await fetch('battery.json').then(r=>r.json());show();send({type:'check',code:film.code,sources:film.sources,lang})}catch(x){fail()}}
+ if(m.type==='checked'){if(m.failed)return fail();state='on';show();send({type:'lang',lang});send({type:'play'});f.classList.add('on');f.focus()}
+ if(m.type==='crash')fail()});
+show();f.src='player.html';
+</script>
+</body>
+</html>
